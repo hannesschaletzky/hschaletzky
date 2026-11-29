@@ -1,7 +1,7 @@
 import type { MetaFunction } from "react-router";
 import OfferPage from "~/components/site/offerPage";
 import Section from "~/components/site/section";
-import FeaturePath from "~/components/site/featurePath";
+import ClimbSteps from "~/components/site/climbSteps";
 import FeatureStrokes from "~/components/site/featureStrokes";
 import FeatureTable from "~/components/site/featureTable";
 import { pageMeta } from "~/components/site/pageMeta";
@@ -328,7 +328,7 @@ export default function Betrieb() {
         heading={t.stepsHeading}
         className="bg-navy-light"
       >
-        <FeaturePath items={t.steps} />
+        <ClimbSteps steps={t.steps} />
       </Section>
 
       <PricingSection

@@ -15,7 +15,9 @@ export default function HeroQuote({ name }: { name: string }) {
   return (
     <figure className="rounded-2xl border border-white/10 bg-navy-light p-8">
       <blockquote className="border-l-2 border-teal pl-5 text-lg leading-relaxed text-white">
-        „{(quote.short ?? quote.quote)[lang]}“
+        {lang === "de" ? "„" : "“"}
+        {(quote.short ?? quote.quote)[lang]}
+        {lang === "de" ? "“" : "”"}
       </blockquote>
       <figcaption className="mt-6 flex items-center gap-4">
         {quote.logo ? (

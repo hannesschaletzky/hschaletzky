@@ -2,7 +2,7 @@ import type { MetaFunction } from "react-router";
 import OfferPage from "~/components/site/offerPage";
 import Section from "~/components/site/section";
 import FeatureNumbers from "~/components/site/featureNumbers";
-import FeaturePath from "~/components/site/featurePath";
+import ClimbSteps from "~/components/site/climbSteps";
 import PricingSection from "~/components/site/pricingSection";
 import { pageMeta } from "~/components/site/pageMeta";
 import { calUrl } from "~/components/site/siteNav";
@@ -253,7 +253,7 @@ export default function WebsiteSprechstunde() {
         heading={t.stepsHeading}
         className="bg-navy-light"
       >
-        <FeaturePath items={t.steps} />
+        <ClimbSteps steps={t.steps} />
       </Section>
 
       <PricingSection

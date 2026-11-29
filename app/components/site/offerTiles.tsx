@@ -162,7 +162,14 @@ export function RelatedLinks({
   className?: string;
 }) {
   const lang = useLang();
-  const shown = offers[lang].filter(
+  // the security page has no tile in the overview (it bundles check-up,
+  // fixes and hosting), but belongs in this list
+  const security = {
+    title: lang === "de" ? "Website-Sicherheit" : "Website security",
+    price: lang === "de" ? "ab 250 €" : "from 250 €",
+    href: "/websites/sicherheit",
+  };
+  const shown = [...offers[lang], security].filter(
     (o) => o.href !== current && !hidden.includes(o.href),
   );
   return (

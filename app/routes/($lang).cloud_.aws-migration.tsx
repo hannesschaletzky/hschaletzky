@@ -2,7 +2,7 @@ import type { MetaFunction } from "react-router";
 import OfferPage from "~/components/site/offerPage";
 import Section from "~/components/site/section";
 import FeatureHeadlines from "~/components/site/featureHeadlines";
-import FeaturePath from "~/components/site/featurePath";
+import ClimbSteps from "~/components/site/climbSteps";
 import FeatureChecks from "~/components/site/featureChecks";
 import { pageMeta } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
@@ -311,7 +311,7 @@ export default function AwsMigration() {
         heading={t.stepsHeading}
         className="bg-navy-light"
       >
-        <FeaturePath items={t.steps} />
+        <ClimbSteps steps={t.steps} />
       </Section>
 
       <PricingSection

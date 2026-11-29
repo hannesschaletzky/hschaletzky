@@ -81,12 +81,15 @@ export default function SplitHero({
     <section className="border-b border-white/10">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-8 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
-          <h1 className="text-4xl font-light leading-tight text-white sm:text-5xl sm:leading-[1.1]">
+          {/* balance and pretty: no single word alone on the last line */}
+          <h1 className="text-balance text-4xl font-light leading-tight text-white sm:text-5xl sm:leading-[1.1]">
             {title}
             <br />
             <span className="font-semibold text-teal">{highlight}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed">{text}</p>
+          <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed">
+            {text}
+          </p>
 
           {facts && websites && (
             // the prices as tiles, each one a link down to the packages (↓) or
@@ -98,12 +101,14 @@ export default function SplitHero({
                 <a
                   key={fact.label}
                   href={fact.href}
-                  className="group block rounded-xl border border-white/10 bg-navy-light px-4 py-3 transition hover:-translate-y-0.5 hover:border-teal/50"
+                  // a column: when a label takes two lines, the prices of the row
+                  // still sit at the same height (pushed to the bottom)
+                  className="group flex flex-col rounded-xl border border-white/10 bg-navy-light px-4 py-3 transition hover:-translate-y-0.5 hover:border-teal/50"
                 >
                   <span className={`block leading-tight text-teal ${label}`}>
                     {fact.label}
                   </span>
-                  <span className="mt-1 flex items-baseline justify-between gap-2 text-xl font-bold text-white">
+                  <span className="mt-auto flex items-baseline justify-between gap-2 pt-1 text-xl font-bold text-white">
                     {fact.value}
                     <span
                       aria-hidden="true"

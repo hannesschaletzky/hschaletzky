@@ -434,9 +434,10 @@ export default function About() {
                     photo={{ ...license.photo, alt: license.photo.alt[lang] }}
                     label={zoom}
                     closeLabel={lang === "de" ? "Schließen" : "Close"}
-                    // on phones only a little over the edge: tilted, it would
-                    // otherwise stick out of the screen
-                    className="absolute -right-1 -top-10 z-10 rotate-6 bg-white p-1.5 pb-5 shadow-xl transition-transform hover:rotate-2 hover:scale-105 sm:-right-5"
+                    // only a little over the card edge until the page has wide
+                    // margins (xl): tilted, it would otherwise stick out of the
+                    // screen
+                    className="absolute -right-1 -top-10 z-10 rotate-6 bg-white p-1.5 pb-5 shadow-xl transition-transform hover:rotate-2 hover:scale-105 sm:-right-3 xl:-right-5"
                   >
                     <img
                       src={license.photo.src}

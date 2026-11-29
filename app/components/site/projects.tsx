@@ -106,7 +106,8 @@ export function ProjectCards({
 }) {
   const lang = useLang();
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    // one project alone takes the full width, so no half stays empty
+    <div className={`grid gap-6 ${ids.length > 1 ? "md:grid-cols-2" : ""}`}>
       {ids.map((id) => {
         const project = projects[id];
         const item: Project = project[lang];

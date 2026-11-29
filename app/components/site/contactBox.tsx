@@ -1,6 +1,7 @@
 import Peak from "~/components/site/peak";
 import { useContactLinks } from "~/components/site/contactTopic";
 import { mail, phone } from "~/components/site/siteNav";
+import { useLocation } from "react-router";
 import { localize, useLang } from "~/i18n";
 
 // the closing box on every page: photo with the about link on the left, centred
@@ -19,6 +20,7 @@ export default function ContactBox({
   const de = lang === "de";
   // on an offer page the mail subject and the booking note name that offer
   const links = useContactLinks();
+  const onAbout = useLocation().pathname === localize("/about", lang);
   // the box always sits right above the footer: its lower half lies on the
   // footer colour, so both belong together
   return (
@@ -37,29 +39,42 @@ export default function ContactBox({
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-8 py-10 sm:pr-12 border border-white/10 bg-navy-lighter md:pl-0">
           <Peak className="pointer-events-none absolute -bottom-16 -right-10 h-60 w-auto text-navy/60" />
           <div className="relative grid gap-10 md:grid-cols-[18.5rem_1fr] md:items-center md:gap-0">
-            {/* photo and text are one link, so both share the hover */}
-            <a
-              href={localize("/about", lang)}
-              className="group flex flex-col items-center gap-4 justify-self-center"
-            >
+            {onAbout ? (
+              // on /about itself the photo alone: a link to the page you're on
+              // would lead nowhere
               <img
                 src="/hannes-portrait.jpg"
                 width={960}
                 height={960}
                 loading="lazy"
                 alt=""
-                className="h-32 w-32 rounded-full object-cover ring-4 ring-white/15 transition group-hover:-translate-y-0.5 group-hover:ring-white/40"
+                className="h-32 w-32 justify-self-center rounded-full object-cover ring-4 ring-white/15"
               />
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.15em] text-slate-300 transition group-hover:text-white">
-                {de ? "Mehr über mich" : "More about me"}
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform group-hover:translate-x-1"
-                >
-                  →
+            ) : (
+              // photo and text are one link, so both share the hover
+              <a
+                href={localize("/about", lang)}
+                className="group flex flex-col items-center gap-4 justify-self-center"
+              >
+                <img
+                  src="/hannes-portrait.jpg"
+                  width={960}
+                  height={960}
+                  loading="lazy"
+                  alt=""
+                  className="h-32 w-32 rounded-full object-cover ring-4 ring-white/15 transition group-hover:-translate-y-0.5 group-hover:ring-white/40"
+                />
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.15em] text-slate-300 transition group-hover:text-white">
+                  {de ? "Mehr über mich" : "More about me"}
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            )}
             <div>
               <h2 className="text-3xl font-bold leading-tight text-white">
                 {de ? "Lassen Sie uns sprechen." : "Let's talk."}
