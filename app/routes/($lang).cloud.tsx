@@ -402,7 +402,8 @@ export default function Cloud() {
                     </h3>
                     <p className="mt-4 flex-1 leading-relaxed">{way.text}</p>
                     <div className="mt-8 border-t border-white/10 pt-5">
-                      <p className="text-3xl font-bold text-white">
+                      {/* smaller on tablets: three narrow cards side by side */}
+                      <p className="text-3xl font-bold text-white md:text-2xl lg:text-3xl">
                         {way.billing}
                       </p>
                       <p className="mt-1 text-sm">{way.note}</p>

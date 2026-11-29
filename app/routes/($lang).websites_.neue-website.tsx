@@ -383,7 +383,9 @@ export default function WebsiteErstellen() {
             </a>
           ))}
         </div>
-        <p className="mt-6 text-sm text-slate-400">{t.examplesNote}</p>
+        <p className="mt-6 max-w-3xl text-sm text-slate-400">
+          {t.examplesNote}
+        </p>
       </Section>
 
       {/* included in every website */}

@@ -130,7 +130,7 @@ export function ProjectCards({
               </p>
             </div>
             <h3 className="mt-6 text-2xl font-bold text-white">{item.title}</h3>
-            <p className="mt-3 leading-relaxed">{item.text}</p>
+            <p className="mt-3 max-w-3xl leading-relaxed">{item.text}</p>
             {/* the links sit above the line, so the checks stay level in all cards */}
             <div className="mt-5 flex flex-1 flex-wrap content-start gap-2">
               {links?.(id)}

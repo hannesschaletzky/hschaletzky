@@ -93,10 +93,14 @@ export default function Header() {
         >
           {/* each main link opens a small menu with the pages of its area, on
               hover and on keyboard focus (CSS only, so it works without
-              JavaScript). The link itself still leads to the overview, which is
-              what a tap does on touch screens. */}
+              JavaScript). The link itself leads to the overview */}
           {getSiteNav(lang).map((link, i) => (
-            <div key={link.href} className="group relative hidden md:block">
+            // only with a mouse (pointer-fine): on a touch screen a tap opens
+            // the page, never the menu, so tablets get the menu button instead
+            <div
+              key={link.href}
+              className="group relative hidden md:pointer-fine:block"
+            >
               <a
                 href={link.href}
                 className="inline-flex items-center gap-1.5 hover:text-white group-focus-within:text-white group-hover:text-white"
@@ -160,7 +164,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 md:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 md:pointer-fine:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -188,7 +192,7 @@ export default function Header() {
           aria-label={de ? "Menü" : "Menu"}
           // the header sticks to the top, so the menu scrolls inside itself:
           // at most the rest of the screen below the header bar (77 px)
-          className="max-h-[calc(100dvh-77px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-navy px-4 pb-8 pt-4 md:hidden"
+          className="max-h-[calc(100dvh-77px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-navy px-4 pb-8 pt-4 sm:px-6 md:pointer-fine:hidden"
         >
           {siteMap.map((group) => (
             <div key={group.title} className="mt-4">
