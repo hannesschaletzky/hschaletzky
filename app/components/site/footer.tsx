@@ -19,12 +19,14 @@ export default function Footer() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em]">
                 <a
                   href={group.links[0].href}
-                  className="text-teal hover:text-teal-light"
+                  className="inline-block py-3 text-teal hover:text-teal-light lg:py-0"
                 >
                   {group.title}
                 </a>
               </p>
-              <ul className="mt-4 space-y-2 text-sm">
+              {/* on touch screens each link is a 44 px high row, easy to hit with
+                  a thumb; from lg up the compact list */}
+              <ul className="text-sm lg:mt-4 lg:space-y-2">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <a
@@ -33,7 +35,7 @@ export default function Footer() {
                         target: "_blank",
                         rel: "noreferrer",
                       })}
-                      className="break-all hover:text-white"
+                      className="block break-all py-3 hover:text-white lg:inline lg:py-0"
                     >
                       {link.label}
                       {link.external && <span aria-hidden="true"> ↗</span>}
@@ -52,12 +54,12 @@ export default function Footer() {
           {/* copyright and legal links on the left, the logo on the right */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>© {new Date().getFullYear()} Hannes Schaletzky</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <div className="flex flex-wrap gap-x-6">
               {getLegalLinks(lang).map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="hover:text-white"
+                  className="py-3 hover:text-white lg:py-0"
                 >
                   {link.label}
                 </a>

@@ -16,7 +16,10 @@ export default function LegalPage({
     <div className="min-h-screen" lang="de">
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <h1 className="text-4xl font-light text-white sm:text-5xl">{title}</h1>
+        {/* hyphens: "Datenschutzerklärung" is wider than a small phone */}
+        <h1 className="hyphens-auto break-words text-4xl font-light text-white sm:text-5xl">
+          {title}
+        </h1>
         <p className="mt-3 text-sm text-slate-400">Stand: {updated}</p>
         <div className="mt-12 space-y-10 leading-relaxed">{children}</div>
       </main>

@@ -207,6 +207,11 @@ mark {
   font-weight: 600;
   color: white;
 }
+/* addresses and search commands stay on one line (real hyphens, so they can be
+   copied) */
+.ratgeber-text code {
+  white-space: nowrap;
+}
 .ratgeber-text blockquote {
   border-left: 1px solid var(--color-teal);
   padding-left: 1.5rem;

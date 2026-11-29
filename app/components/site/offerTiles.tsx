@@ -34,7 +34,7 @@ export const offers: { de: Offer[]; en: Offer[] } = {
     {
       title: "E-Mail-Einrichtung",
       price: "249 €",
-      text: "Professionelle Adressen wie info@ihr-betrieb.de, eingerichtet auf Handy und Computer. Ihre alten E-Mails ziehen mit um. Dazu 6 € pro Postfach im Monat.",
+      text: "Professionelle Adressen wie info@ihr‑betrieb.de, eingerichtet auf Handy und Computer. Ihre alten E-Mails ziehen mit um. Dazu 6 € pro Postfach im Monat.",
       href: "/websites/e-mail-einrichtung",
     },
     {
@@ -73,7 +73,7 @@ export const offers: { de: Offer[]; en: Offer[] } = {
     {
       title: "Email setup",
       price: "249 €",
-      text: "Professional addresses like info@your-business.de, set up on phone and computer. Your old mail moves over. Plus 6 € per mailbox a month.",
+      text: "Professional addresses like info@your‑business.de, set up on phone and computer. Your old mail moves over. Plus 6 € per mailbox a month.",
       href: "/websites/e-mail-einrichtung",
     },
     {

@@ -422,7 +422,9 @@ export default function About() {
             <SectionHeading eyebrow={t.clock}>
               {t.headings.clock}
             </SectionHeading>
-            <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+            {/* on phones more room between the cards: the seal of one and the
+                tilted photo of the next would touch */}
+            <div className="grid gap-16 md:grid-cols-2 md:gap-8">
               {licenses.map((license) => (
                 // the certificate (paper, one frame, a short accent line and a seal)
                 // with its photo small on it, large on click
@@ -432,7 +434,9 @@ export default function About() {
                     photo={{ ...license.photo, alt: license.photo.alt[lang] }}
                     label={zoom}
                     closeLabel={lang === "de" ? "Schließen" : "Close"}
-                    className="absolute -right-3 -top-10 z-10 rotate-6 bg-white p-1.5 pb-5 shadow-xl transition-transform hover:rotate-2 hover:scale-105 sm:-right-5"
+                    // on phones only a little over the edge: tilted, it would
+                    // otherwise stick out of the screen
+                    className="absolute -right-1 -top-10 z-10 rotate-6 bg-white p-1.5 pb-5 shadow-xl transition-transform hover:rotate-2 hover:scale-105 sm:-right-5"
                   >
                     <img
                       src={license.photo.src}
@@ -445,7 +449,8 @@ export default function About() {
                   </PhotoLightbox>
                   <div className="flex-1 rounded-xl bg-paper p-2 text-navy shadow-2xl shadow-black/30">
                     <div className="relative h-full rounded-lg border border-navy/20">
-                      <div className="h-full px-6 pb-10 pt-8 text-center sm:px-10">
+                      {/* room at the bottom for the seal, so the last line stays free */}
+                      <div className="h-full px-6 pb-14 pt-8 text-center sm:px-10 sm:pb-10">
                         <h3 className="font-serif text-3xl text-navy sm:text-4xl">
                           {license.title[lang]}
                         </h3>

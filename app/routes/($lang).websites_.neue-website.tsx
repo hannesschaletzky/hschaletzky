@@ -146,7 +146,7 @@ const text = {
       {
         question: "Welche laufenden Kosten kommen dazu?",
         answer:
-          "Das hängt davon ab, wo Ihre Website läuft. Ich empfehle Hosting & Wartung bei mir ab 25 € im Monat, eine .de-Domain, also Ihre Adresse wie ihr-betrieb.de, ist dabei. Sie können die Website aber auch bei einem anderen Anbieter betreiben, dann übergebe ich sie Ihnen fertig eingerichtet.",
+          "Das hängt davon ab, wo Ihre Website läuft. Ich empfehle Hosting & Wartung bei mir ab 25 € im Monat, eine .de-Domain, also Ihre Adresse wie ihr‑betrieb.de, ist dabei. Sie können die Website aber auch bei einem anderen Anbieter betreiben, dann übergebe ich sie Ihnen fertig eingerichtet.",
       },
       {
         question: "Wer ist für Impressum und Datenschutz verantwortlich?",
@@ -295,7 +295,7 @@ const text = {
       {
         question: "What running costs come on top?",
         answer:
-          "That depends on where your website runs. I recommend hosting & maintenance with me from 25 € a month; a .de domain, meaning your address such as your-business.de, is included. You can also run the website with another provider; in that case I hand it over to you fully set up.",
+          "That depends on where your website runs. I recommend hosting & maintenance with me from 25 € a month; a .de domain, meaning your address such as your‑business.de, is included. You can also run the website with another provider; in that case I hand it over to you fully set up.",
       },
       {
         question: "Who is responsible for the imprint and privacy policy?",

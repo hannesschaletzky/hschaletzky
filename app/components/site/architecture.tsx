@@ -260,7 +260,7 @@ export const diagrams = {
   },
   bridge: {
     title: {
-      de: "Hybrid-Cloud-Bridge zu On-Prem-Systemen",
+      de: "Hybrid-Cloud-Bridge zu On‑Prem-Systemen", // non-breaking hyphen
       en: "Hybrid cloud bridge to on-premise systems",
     },
     sub: {

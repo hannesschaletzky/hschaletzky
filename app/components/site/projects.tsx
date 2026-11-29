@@ -33,7 +33,7 @@ export const projects = {
     client: "blu Systems GmbH",
     logo: logos.blu,
     de: {
-      title: "Hybrid-Cloud-Bridge zu On-Prem",
+      title: "Hybrid-Cloud-Bridge zu On‑Prem", // non-breaking hyphen
       text: "Ein Mid-Server als sicheres Bindeglied zwischen Xurrent und den On-Prem-Systemen der Kunden. Er führt die Prozesslogik direkt in ihren Umgebungen aus, etwa in Active Directory und Exchange, und aktualisiert seine Docker-Images selbst.",
       facts: [
         "Asynchron über SQS & S3",
@@ -42,7 +42,7 @@ export const projects = {
       ],
     },
     en: {
-      title: "Hybrid cloud bridge to on-prem",
+      title: "Hybrid cloud bridge to on‑prem", // non-breaking hyphen
       text: "A mid server as the secure link between Xurrent and the on-prem systems of customers. It runs the process logic right inside their environments, for example in Active Directory and Exchange, and updates its Docker images itself.",
       facts: [
         "Async via SQS & S3",

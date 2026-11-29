@@ -33,7 +33,7 @@ const text = {
       },
       {
         title: "Domain inklusive",
-        text: "Ihre Adresse im Internet, etwa ihr-betrieb.de, läuft auf Ihren Namen. Ich verwalte sie technisch.",
+        text: "Ihre Adresse im Internet, etwa ihr‑betrieb.de, läuft auf Ihren Namen. Ich verwalte sie technisch.",
       },
       {
         title: "SSL-Zertifikat",
@@ -174,7 +174,7 @@ const text = {
       },
       {
         title: "Domain included",
-        text: "Your address on the internet, such as your-business.de, is registered in your name. I manage the technical side.",
+        text: "Your address on the internet, such as your‑business.de, is registered in your name. I manage the technical side.",
       },
       {
         title: "SSL certificate",
