@@ -76,8 +76,10 @@ export default function Index() {
             />
             <h1 className="text-4xl font-light leading-tight text-white sm:text-6xl sm:leading-none">
               {t.heading}
-              <br />
-              <span className="font-semibold text-teal">{t.highlight}</span>
+              {/* own line, balanced: no single word alone at the end */}
+              <span className="block text-balance font-semibold text-teal">
+                {t.highlight}
+              </span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg">{t.intro}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">

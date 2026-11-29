@@ -29,8 +29,10 @@ export default function PageHero({
       <div className="relative mx-auto max-w-4xl px-4 pt-10 text-center sm:px-6 sm:pt-20">
         <h1 className="text-balance text-4xl font-light leading-tight text-white sm:text-6xl sm:leading-[1.15]">
           {title}
-          <br />
-          <span className="font-semibold text-teal">{highlight}</span>
+          {/* own line, balanced: no single word alone at the end */}
+          <span className="block text-balance font-semibold text-teal">
+            {highlight}
+          </span>
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-balance text-lg">{children}</p>
         {/* on phones the button is full width, easy to hit */}

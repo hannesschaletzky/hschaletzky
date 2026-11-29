@@ -273,14 +273,16 @@ export default function SideProjects() {
                   {group.projects.map((project, i) => {
                     const d = details(project);
                     const title = (
-                      <h3 className="text-xl font-bold leading-snug text-white sm:text-2xl">
+                      // number and title side by side: a second line starts
+                      // under the title, not under the number
+                      <h3 className="flex items-baseline gap-3 text-xl font-bold leading-snug text-white sm:text-2xl">
                         <span
                           aria-hidden="true"
-                          className="mr-2 font-semibold tabular-nums text-teal/40"
+                          className="shrink-0 font-semibold tabular-nums text-teal/40"
                         >
                           {g + 1}.{i + 1}
-                        </span>{" "}
-                        {project.title[lang]}
+                        </span>
+                        <span>{project.title[lang]}</span>
                       </h3>
                     );
                     const pills = (

@@ -84,8 +84,10 @@ export default function SplitHero({
           {/* balance and pretty: no single word alone on the last line */}
           <h1 className="text-balance text-4xl font-light leading-tight text-white sm:text-5xl sm:leading-[1.1]">
             {title}
-            <br />
-            <span className="font-semibold text-teal">{highlight}</span>
+            {/* own line, balanced: no single word alone at the end */}
+            <span className="block text-balance font-semibold text-teal">
+              {highlight}
+            </span>
           </h1>
           <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed">
             {text}

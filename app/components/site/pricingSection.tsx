@@ -148,17 +148,17 @@ export default function PricingSection({
         ) : (
           <div
             className={`grid gap-6 ${
-              three ? "lg:grid-cols-3 lg:gap-y-0" : "md:grid-cols-2 md:gap-y-0"
+              three
+                ? "md:grid-cols-3 md:gap-x-4 md:gap-y-0 lg:gap-x-6"
+                : "md:grid-cols-2 md:gap-y-0"
             }`}
           >
             {packages.map((pkg) => (
               <div
                 key={pkg.name}
                 className={`rounded-2xl border border-white/10 bg-navy-light p-6 text-center sm:p-8 ${
-                  three
-                    ? "lg:row-span-4 lg:grid lg:grid-rows-subgrid"
-                    : "md:row-span-4 md:grid md:grid-rows-subgrid"
-                }`}
+                  three ? "md:px-4 lg:px-8" : ""
+                } md:row-span-4 md:grid md:grid-rows-subgrid`}
               >
                 <div>
                   <h3 className="text-xl font-bold text-white">{pkg.name}</h3>
@@ -169,7 +169,11 @@ export default function PricingSection({
                   )}
                 </div>
                 <div className="mt-6">
-                  <p className="text-5xl font-bold text-white">{pkg.price}</p>
+                  <p
+                    className={`text-5xl font-bold text-white ${three ? "md:text-4xl lg:text-5xl" : ""}`}
+                  >
+                    {pkg.price}
+                  </p>
                   <p className="mt-2 text-sm text-slate-400">{pkg.priceNote}</p>
                 </div>
                 <div className="mt-8">

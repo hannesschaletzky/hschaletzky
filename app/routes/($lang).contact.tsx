@@ -97,8 +97,10 @@ export default function Contact() {
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
             <h1 className="text-4xl font-light leading-tight text-white sm:text-5xl sm:leading-[1.15]">
               {t.title1}
-              <br />
-              <span className="font-semibold text-teal">{t.highlight}</span>
+              {/* own line, balanced: no single word alone at the end */}
+              <span className="block text-balance font-semibold text-teal">
+                {t.highlight}
+              </span>
             </h1>
             <p className="mt-5 max-w-xl text-lg">{t.intro}</p>
             {/* coming from an offer page: show that the topic travelled along */}
@@ -108,7 +110,9 @@ export default function Contact() {
                 {links.topic.label}
               </p>
             )}
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {/* three columns only from lg: on tablets they are too narrow for
+                the mail address and the button text */}
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {t.channels.map((channel) => {
                 const external = channel.href.startsWith("http");
                 return (
@@ -127,7 +131,7 @@ export default function Contact() {
                       {channel.title}
                     </h2>
                     <p className="mt-2">{channel.text}</p>
-                    <p className="mt-4 break-all text-lg font-semibold text-white group-hover:text-teal-light">
+                    <p className="mt-4 break-words text-lg font-semibold text-white group-hover:text-teal-light">
                       {channel.label}{" "}
                       <span
                         aria-hidden="true"

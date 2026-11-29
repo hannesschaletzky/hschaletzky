@@ -313,7 +313,7 @@ function AboutIntro({ lang }: { lang: Lang }) {
         {t.hero.text}
       </PageHero>
       <section className="bg-navy-lighter">
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-[20rem_1fr]">
+        <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-[16rem_1fr] lg:grid-cols-[20rem_1fr]">
           {/* from the same shoot as the home page portrait, but a different picture */}
           <img
             src="/hannes-tshirt.jpg"
@@ -331,7 +331,8 @@ function AboutIntro({ lang }: { lang: Lang }) {
               {facts[lang].map((fact) => (
                 <div
                   key={fact.label}
-                  className="grid gap-1 border-b border-white/10 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-6"
+                  // narrower label column on tablets, so the values keep their margin
+                  className="grid gap-1 border-b border-white/10 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-6 md:grid-cols-[8.5rem_1fr] lg:grid-cols-[11rem_1fr]"
                 >
                   <dt className="text-slate-400">{fact.label}</dt>
                   <dd className="text-lg font-semibold text-white">

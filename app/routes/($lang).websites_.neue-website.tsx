@@ -371,12 +371,18 @@ export default function WebsiteErstellen() {
               <div className="p-5">
                 <h3 className="font-bold text-white">{example.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-teal group-hover:text-teal-light">
-                  {example.slug}.hschaletzky.com{" "}
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  >
-                    ↗
+                  {/* on narrow cards it breaks before the domain, never at the
+                      hyphen, and the arrow stays with the last part */}
+                  {example.slug.replaceAll("-", "\u2011")}
+                  <wbr />
+                  <span className="whitespace-nowrap">
+                    .hschaletzky.com{" "}
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    >
+                      ↗
+                    </span>
                   </span>
                 </p>
               </div>

@@ -406,7 +406,8 @@ export default function Cloud() {
                       <p className="text-3xl font-bold text-white md:text-2xl lg:text-3xl">
                         {way.billing}
                       </p>
-                      <p className="mt-1 text-sm">{way.note}</p>
+                      {/* two lines high on every card, so price lines align */}
+                      <p className="mt-1 text-sm md:min-h-10">{way.note}</p>
                     </div>
                   </article>
                 ))}
