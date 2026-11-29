@@ -88,7 +88,6 @@ const focus: {
       "Xurrent (ITSM)",
       "ACMP",
       "Mobivisor",
-      "SAML / SSO",
       { de: "Message Queues", en: "Message queues" },
       { de: "ETL-Strecken", en: "ETL pipelines" },
       "PowerShell",

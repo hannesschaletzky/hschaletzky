@@ -20,8 +20,8 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote: {
-      de: "Hannes hat unsere App von Vercel in eine eigene, sichere AWS-Umgebung überführt. Mit Staging-System und automatisierten Tests sind wir für den Umgang mit sensiblen Vorsorgedaten heute deutlich besser aufgestellt.",
-      en: "Hannes moved our app from Vercel to its own secure AWS environment. With a staging system and automated tests, we are now much better prepared to handle sensitive health care directive data.",
+      de: "Dank Hannes läuft unsere App heute in einer eigenen, sicheren AWS-Umgebung statt auf Vercel. Mit Staging-System und automatisierten Tests sind wir für den Umgang mit sensiblen Vorsorgedaten deutlich besser aufgestellt.",
+      en: "Thanks to Hannes, our app now runs in its own secure AWS environment instead of on Vercel. With a staging system and automated tests, we are much better prepared to handle sensitive health care directive data.",
     },
     group: "cloud",
     name: "Dr. Katharina Eller",
@@ -34,7 +34,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote: {
-      de: "Unsere Integrationsplattform wurde von Hannes eigenständig aufgebaut und wird bis heute von ihm betreut. Sie verarbeitet jede Woche Hunderte Integrationen auf echten Kundendaten – zuverlässig und ohne dass wir uns darum Sorgen machen müssen.",
+      de: "Hannes hat unsere Integrationsplattform eigenständig aufgebaut und betreut sie bis heute. Sie verarbeitet jede Woche Hunderte Integrationen auf echten Kundendaten – zuverlässig und ohne dass wir uns darum Sorgen machen müssen.",
       en: "Hannes built our integration platform on his own and still looks after it today. It processes hundreds of integrations every week on real customer data – reliably, and without us having to worry about it.",
     },
     group: "cloud",

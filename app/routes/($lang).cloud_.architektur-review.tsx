@@ -15,7 +15,7 @@ const text = {
   de: {
     title: "Architektur-Review für Cloud & Code | Hannes Schaletzky",
     description:
-      "Ich prüfe Ihr System, Ihre Infrastruktur oder Ihre Pläne vor Umbau, Migration oder Finanzierungsrunde. Mit Bericht und Besprechung, zum Festpreis.",
+      "Ich prüfe Ihr System, Ihre Infrastruktur oder Ihre Pläne vor einem Umbau oder einer Migration. Mit Bericht und Besprechung, zum Festpreis.",
     hero: {
       title: "Architektur-Review,",
       highlight: "klarer Blick von außen.",
@@ -36,10 +36,6 @@ const text = {
       {
         title: "Übernommenes System",
         text: "Sie haben ein System übernommen und wollen wissen, was da eigentlich läuft.",
-      },
-      {
-        title: "Finanzierung & Due Diligence",
-        text: "Vor einer Finanzierungsrunde oder einem Kauf braucht es eine ehrliche Einschätzung der Technik.",
       },
       {
         title: "Zweite Meinung",
@@ -140,7 +136,7 @@ const text = {
       {
         question: "Was, wenn alles gut ist?",
         answer:
-          "Dann steht genau das im Bericht, und Sie haben es schwarz auf weiß. Auch das ist ein Ergebnis, etwa vor einer Finanzierungsrunde.",
+          "Dann steht genau das im Bericht, und Sie haben es schwarz auf weiß. Auch das ist ein Ergebnis.",
       },
     ],
     more: "Alle Leistungen im Überblick",
@@ -148,7 +144,7 @@ const text = {
   en: {
     title: "Architecture review for cloud & code | Hannes Schaletzky",
     description:
-      "I review your system, infrastructure or plans before a rebuild, a migration or a funding round. With a report and a call, at a fixed price.",
+      "I review your system, infrastructure or plans before a rebuild or a migration. With a report and a call, at a fixed price.",
     hero: {
       title: "Architecture review,",
       highlight: "a clear view from outside.",
@@ -169,10 +165,6 @@ const text = {
       {
         title: "Inherited system",
         text: "You've taken over a system and want to know what's actually running.",
-      },
-      {
-        title: "Funding & due diligence",
-        text: "Before a funding round or an acquisition, you need an honest assessment of the technology.",
       },
       {
         title: "Second opinion",
@@ -273,7 +265,7 @@ const text = {
       {
         question: "What if everything is fine?",
         answer:
-          "Then that's exactly what the report says, and you have it in black and white. That's a result too, for example before a funding round.",
+          "Then that's exactly what the report says, and you have it in black and white. That's a result too.",
       },
     ],
     more: "All services at a glance",

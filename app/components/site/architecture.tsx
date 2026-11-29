@@ -39,13 +39,13 @@ const xurrent = (x: number, y: number): Diagram["nodes"][number] => ({
 });
 
 const aws: Text = {
-  de: "AWS · eu-central-1 (Frankfurt)",
-  en: "AWS · eu-central-1 (Frankfurt)",
+  de: "AWS Frankfurt und Hetzner Nürnberg",
+  en: "AWS Frankfurt and Hetzner Nuremberg",
 };
 
 const backend: Text = {
-  de: "prüft und validiert Anfragen",
-  en: "checks and validates requests",
+  de: "Hetzner · prüft Anfragen",
+  en: "Hetzner · checks requests",
 };
 
 const secrets: Text = {
@@ -65,8 +65,8 @@ export const diagrams = {
       en: "Multi-tenant integration platform",
     },
     sub: {
-      de: "Backend, Engine und Integrations-Jobs auf AWS, Anbindung an die Microsoft Cloud des Kunden.",
-      en: "Backend, engine and integration jobs on AWS, connected to the customer's Microsoft cloud.",
+      de: "Backend und Engine auf Hetzner, Integrations-Jobs, Daten und Secrets auf AWS, Anbindung an die Microsoft Cloud des Kunden.",
+      en: "Backend and engine on Hetzner, integration jobs, data and secrets on AWS, connected to the customer's Microsoft cloud.",
     },
     viewBox: "30 130 1140 730",
     frames: [
@@ -99,8 +99,8 @@ export const diagrams = {
         h: 80,
         title: { de: "Engine", en: "Engine" },
         text: {
-          de: "ordnet Prozess zu, startet Job",
-          en: "assigns the process, starts the job",
+          de: "Hetzner · startet Jobs",
+          en: "Hetzner · starts jobs",
         },
       },
       {
@@ -110,8 +110,8 @@ export const diagrams = {
         h: 80,
         title: { de: "Integration", en: "Integration" },
         text: {
-          de: "Docker-Job auf ECS/Fargate",
-          en: "Docker job on ECS/Fargate",
+          de: "Docker-Job auf AWS Fargate",
+          en: "Docker job on AWS Fargate",
         },
         tone: "highlight",
       },
@@ -133,17 +133,6 @@ export const diagrams = {
         h: 76,
         title: { de: "Secrets Manager", en: "Secrets Manager" },
         text: secrets,
-      },
-      {
-        x: 920,
-        y: 380,
-        w: 220,
-        h: 76,
-        title: { de: "Hybrid Worker", en: "Hybrid worker" },
-        text: {
-          de: "Windows-VM für PowerShell",
-          en: "Windows VM for PowerShell",
-        },
       },
       {
         x: 670,
@@ -213,21 +202,14 @@ export const diagrams = {
       {
         points: [
           [1030, 690],
-          [1030, 456],
+          [1030, 254],
         ],
         label: {
           x: 1030,
-          y: 600,
-          text: { de: "erstellt Job", en: "creates job" },
+          y: 470,
+          text: { de: "Runbook · PowerShell", en: "runbook · PowerShell" },
           onFrame: true,
         },
-      },
-      {
-        points: [
-          [1030, 380],
-          [1030, 254],
-        ],
-        label: { x: 1030, y: 330, text: { de: "führt aus", en: "runs" } },
       },
       {
         points: [
@@ -342,7 +324,10 @@ export const diagrams = {
         w: 220,
         h: 80,
         title: { de: "Engine", en: "Engine" },
-        text: { de: "ordnet Prozess zu", en: "assigns the process" },
+        text: {
+          de: "Hetzner · ordnet Prozess zu",
+          en: "Hetzner · assigns the process",
+        },
       },
       {
         x: 590,

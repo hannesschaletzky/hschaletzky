@@ -45,7 +45,6 @@ const groups: Group[] = [
       "messaging/event-driven",
       "ETL",
       "MS SQL Server/T-SQL",
-      "SAML",
       "MS Entra",
       "MS Exchange",
       "PowerShell",

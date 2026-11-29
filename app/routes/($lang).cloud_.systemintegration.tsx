@@ -41,7 +41,7 @@ const text = {
       },
       {
         title: "On-Prem",
-        text: "Systeme im Netzwerk Ihrer Kunden, sicher erreicht über einen Jump-Server und Queues.",
+        text: "Systeme im Netzwerk Ihrer Kunden, sicher erreicht über einen Mid-Server und Queues.",
       },
     ],
     tasksEyebrow: "Mögliche Aufgaben",
@@ -62,16 +62,16 @@ const text = {
         text: "Postfächer und Berechtigungen in Exchange entstehen auf Knopfdruck statt von Hand.",
       },
       {
-        title: "Offboarding",
-        text: "Ein Ticket sperrt alle Zugänge, entzieht Lizenzen und setzt das Gerät zurück.",
-      },
-      {
-        title: "Software-Inventar",
-        text: "Installierte Software aus dem MDM landet automatisch beim passenden Asset.",
-      },
-      {
         title: "Gruppen & Verteiler",
         text: "Mitgliedschaften in Gruppen und Verteilerlisten werden per Ticket gepflegt.",
+      },
+      {
+        title: "Stammdaten pflegen",
+        text: "Eigenschaften wie Abteilung oder Vorgesetzter werden per Ticket geändert.",
+      },
+      {
+        title: "Adressen & Aliase",
+        text: "E-Mail-Adressen und Aliase werden per Ticket gesetzt oder entfernt.",
       },
     ],
     stepsEyebrow: "Ablauf",
@@ -158,7 +158,7 @@ const text = {
       },
       {
         title: "On-prem",
-        text: "Systems in your customers' networks, reached securely via a jump server and queues.",
+        text: "Systems in your customers' networks, reached securely via a mid server and queues.",
       },
     ],
     tasksEyebrow: "Possible tasks",
@@ -178,16 +178,16 @@ const text = {
         text: "Mailboxes and permissions in Exchange are created at the push of a button instead of by hand.",
       },
       {
-        title: "Offboarding",
-        text: "A ticket blocks all access, removes licences and resets the device.",
-      },
-      {
-        title: "Software inventory",
-        text: "Installed software from the MDM shows up automatically on the matching asset.",
-      },
-      {
         title: "Groups & distribution lists",
         text: "Memberships in groups and distribution lists are maintained by ticket.",
+      },
+      {
+        title: "Maintaining user data",
+        text: "Properties such as department or manager are changed by ticket.",
+      },
+      {
+        title: "Addresses & aliases",
+        text: "Email addresses and aliases are set or removed by ticket.",
       },
     ],
     stepsEyebrow: "Process",

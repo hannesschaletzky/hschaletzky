@@ -12,19 +12,19 @@ export const projects = {
     logo: logos.blu,
     de: {
       title: "Integrationsplattform für Xurrent",
-      text: "Mandantenfähige AWS-Plattform, die Datenimporte und Prozesslogik für jeden Kunden in einer eigenen, getrennten Umgebung ausführt. Sie verbindet Xurrent mit MDM-Systemen und läuft produktiv auf echten Kundendaten.",
+      text: "Mandantenfähige Plattform auf AWS und Hetzner, die Datenimporte und Prozesslogik für jeden Kunden in einer eigenen, getrennten Umgebung ausführt. Sie verbindet Xurrent mit MDM-Systemen und läuft produktiv auf echten Kundendaten.",
       facts: [
         "7 Kunden live",
-        "~500 Integrationen / Woche",
+        "12 Integrationen produktiv",
         "Intune, ACMP & Mobivisor",
       ],
     },
     en: {
       title: "Integration platform for Xurrent",
-      text: "Multi-tenant AWS platform that runs data imports and process logic for each customer in a separate environment of its own. It connects Xurrent with MDM systems and runs in production on real customer data.",
+      text: "Multi-tenant platform on AWS and Hetzner that runs data imports and process logic for each customer in a separate environment of its own. It connects Xurrent with MDM systems and runs in production on real customer data.",
       facts: [
         "7 customers live",
-        "~500 integrations / week",
+        "12 integrations in production",
         "Intune, ACMP & Mobivisor",
       ],
     },
@@ -34,7 +34,7 @@ export const projects = {
     logo: logos.blu,
     de: {
       title: "Hybrid-Cloud-Bridge zu On-Prem",
-      text: "Ein Jump-Server als sicheres Bindeglied zwischen Xurrent und den On-Prem-Systemen der Kunden. Er führt die Prozesslogik direkt in ihren Umgebungen aus, etwa in Entra und Exchange, und aktualisiert seine Docker-Images selbst.",
+      text: "Ein Mid-Server als sicheres Bindeglied zwischen Xurrent und den On-Prem-Systemen der Kunden. Er führt die Prozesslogik direkt in ihren Umgebungen aus, etwa in Active Directory und Exchange, und aktualisiert seine Docker-Images selbst.",
       facts: [
         "Asynchron über SQS & S3",
         "Pro Mandant getrennt",
@@ -43,7 +43,7 @@ export const projects = {
     },
     en: {
       title: "Hybrid cloud bridge to on-prem",
-      text: "A jump server as the secure link between Xurrent and the on-prem systems of customers. It runs the process logic right inside their environments, for example in Entra and Exchange, and updates its Docker images itself.",
+      text: "A mid server as the secure link between Xurrent and the on-prem systems of customers. It runs the process logic right inside their environments, for example in Active Directory and Exchange, and updates its Docker images itself.",
       facts: [
         "Async via SQS & S3",
         "Separated per tenant",
@@ -78,21 +78,17 @@ export const projects = {
     logo: logos.digitalservice,
     de: {
       title: "BundesIdent: eID-Backend",
-      text: "Skalierbares Backend, das digitale Identitäten in der bundesweiten eID-Infrastruktur prüft, mit sicheren APIs und Rufbereitschaft. Entstanden 2022–2023, als ich bei DigitalService angestellt war, heute Open Source.",
+      text: "Skalierbares Backend, das digitale Identitäten in der bundesweiten eID-Infrastruktur prüft, mit sicheren APIs und Rufbereitschaft. Daran habe ich 2022–2023 bei DigitalService mitgearbeitet, heute Open Source.",
       facts: [
         "Öffentlicher Sektor",
         "Kotlin & Spring Boot",
-        "SAML, SOAP & Kubernetes",
+        "SOAP & Kubernetes",
       ],
     },
     en: {
       title: "BundesIdent: eID backend",
-      text: "Scalable backend that authenticates digital identities within the German federal eID infrastructure, with secure APIs and on-call duty. Built 2022–2023 while I was employed at DigitalService, open source today.",
-      facts: [
-        "Public sector",
-        "Kotlin & Spring Boot",
-        "SAML, SOAP & Kubernetes",
-      ],
+      text: "Scalable backend that authenticates digital identities within the German federal eID infrastructure, with secure APIs and on-call duty. I worked on it 2022–2023 at DigitalService, open source today.",
+      facts: ["Public sector", "Kotlin & Spring Boot", "SOAP & Kubernetes"],
     },
   },
 };
