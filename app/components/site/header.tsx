@@ -186,7 +186,9 @@ export default function Header() {
         <nav
           id="mobile-menu"
           aria-label={de ? "Menü" : "Menu"}
-          className="border-t border-white/10 bg-navy px-4 pb-8 pt-4 md:hidden"
+          // the header sticks to the top, so the menu scrolls inside itself:
+          // at most the rest of the screen below the header bar (77 px)
+          className="max-h-[calc(100dvh-77px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-navy px-4 pb-8 pt-4 md:hidden"
         >
           {siteMap.map((group) => (
             <div key={group.title} className="mt-4">
