@@ -1,5 +1,6 @@
 import { getLegalLinks, getSiteMap } from "~/components/site/siteNav";
 import useSecretClicks from "~/components/useSecretClicks";
+import { ThemeChoice } from "~/components/site/themeToggle";
 import { useLang } from "~/i18n";
 
 export default function Footer() {
@@ -68,29 +69,49 @@ export default function Footer() {
               ))}
             </div>
           </div>
-          <button
-            type="button"
-            // a hidden extra for the mouse only: not a stop for the keyboard
-            tabIndex={-1}
-            onClick={secret.onClick}
-            className="cursor-default"
-          >
-            <img
-              key={secret.clicks}
-              src="/brand/hasc-logo-negativ.svg"
-              width={525}
-              height={159}
-              loading="lazy"
-              alt="HASC – Hannes Schaletzky"
-              className={`h-8 w-auto ${
-                secret.clicks > 0 ? "motion-safe:animate-wiggle" : ""
-              } ${
-                secret.clicks >= 2
-                  ? "drop-shadow-[0_0_14px_rgba(63,184,160,0.9)]"
-                  : ""
-              }`}
-            />
-          </button>
+          {/* light or dark next to the logo, on every screen */}
+          <div className="flex items-center justify-between gap-6 sm:justify-end">
+            <ThemeChoice />
+            <button
+              type="button"
+              // a hidden extra for the mouse only: not a stop for the keyboard
+              tabIndex={-1}
+              onClick={secret.onClick}
+              className="cursor-default"
+            >
+              <img
+                key={secret.clicks}
+                src="/brand/hasc-logo-night.svg"
+                width={525}
+                height={159}
+                loading="lazy"
+                alt="HASC – Hannes Schaletzky"
+                className={`h-8 w-auto day:hidden ${
+                  secret.clicks > 0 ? "motion-safe:animate-wiggle" : ""
+                } ${
+                  secret.clicks >= 2
+                    ? "drop-shadow-[0_0_14px_rgba(63,184,160,0.9)]"
+                    : ""
+                }`}
+              />
+              {/* by day navy letters with a caramel A */}
+              <img
+                key={`${secret.clicks}-day`}
+                src="/brand/hasc-logo-day.svg"
+                width={525}
+                height={159}
+                loading="lazy"
+                alt=""
+                className={`hidden h-8 w-auto day:block ${
+                  secret.clicks > 0 ? "motion-safe:animate-wiggle" : ""
+                } ${
+                  secret.clicks >= 2
+                    ? "drop-shadow-[0_0_14px_rgba(201,147,95,0.9)]"
+                    : ""
+                }`}
+              />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

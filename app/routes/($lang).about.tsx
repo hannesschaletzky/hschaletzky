@@ -449,7 +449,7 @@ export default function About() {
                       className="aspect-square w-16 object-cover sm:w-20"
                     />
                   </PhotoLightbox>
-                  <div className="flex-1 rounded-xl bg-paper p-2 text-navy shadow-2xl shadow-black/30">
+                  <div className="flex-1 rounded-xl bg-paper p-2 text-navy shadow-2xl shadow-black/30 day:shadow-accent-text/15">
                     <div className="relative h-full rounded-lg border border-navy/20">
                       {/* room at the bottom for the seal, so the last line stays free; on
                           tablets (two narrow cards) room at the top for the
@@ -459,7 +459,7 @@ export default function About() {
                         <h3 className="font-serif text-3xl text-navy sm:text-4xl md:text-3xl lg:text-4xl">
                           {license.title[lang]}
                         </h3>
-                        <p className="mt-1 text-sm text-navy/50">
+                        <p className="mt-1 text-sm text-navy/65">
                           {t.since} {license.since}
                         </p>
                         <div

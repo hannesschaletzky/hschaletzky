@@ -79,12 +79,20 @@ export default function Header() {
             de ? "Hannes Schaletzky – Startseite" : "Hannes Schaletzky – home"
           }
         >
+          {/* white letters and a teal A at night, navy and caramel by day */}
           <img
-            src="/brand/hasc-wortmarke-negativ.svg"
+            src="/brand/hasc-wortmarke-night.svg"
             width={525}
             height={121}
             alt="HASC"
-            className="h-5 w-auto sm:h-6"
+            className="h-5 w-auto sm:h-6 day:hidden"
+          />
+          <img
+            src="/brand/hasc-wortmarke-day.svg"
+            width={525}
+            height={121}
+            alt=""
+            className="hidden h-5 w-auto sm:h-6 day:block"
           />
         </a>
         <nav

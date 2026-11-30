@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* day:… applies a class only in the day theme (data-theme="day" on <html>) */
+@custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
+
 @theme {
   --rotate--30: -30deg;
 
@@ -79,7 +82,8 @@
   --band: #26395a;
   --heading: #ffffff;
   --ink: var(--color-slate-300);
-  --ink-muted: var(--color-slate-400);
+  /* #94a3b8 (design token): 4.5:1 even on the band, slate-400 was 4.4:1 */
+  --ink-muted: #94a3b8;
   --ink-soft: var(--color-slate-200);
   --ink-bright: var(--color-slate-100);
   --line: #ffffff;
@@ -91,6 +95,36 @@
   --mountain-back: #1c2e4a;
   --mountain-front: #26395a;
   --peak: #3fb8a0;
+  /* outline numbers and other light decoration */
+  --deco-strength: 60%;
+}
+
+/* day (chosen with the switch): creme, navy and caramel like the flyers.
+   Caramel is a surface only, as text the darker caramel (5.1:1 on creme) */
+:root[data-theme="day"] {
+  color-scheme: light;
+  --page: #f6f1e7;
+  /* warm off-white: pure white next to creme and beige looked cold */
+  --surface: #fbf8f2;
+  --band: #efe5d3;
+  --heading: #15233a;
+  --ink: #33415a;
+  --ink-muted: #5d6676;
+  --ink-soft: #33415a;
+  --ink-bright: #15233a;
+  --line: #15233a;
+  --accent: #c9935f;
+  --accent-hover: #d9ab7c;
+  --accent-text: #8a5c33;
+  --accent-text-hover: #15233a;
+  --on-accent: #15233a;
+  /* like at night: the front range has the colour of the band below the hero,
+     so the mountains run on into the next section; the back one sits between
+     page and band */
+  --mountain-back: #f2ebdf;
+  --mountain-front: #efe5d3;
+  --peak: #c9935f;
+  --deco-strength: 100%;
 }
 
 /*

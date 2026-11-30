@@ -243,7 +243,7 @@ export default function SideProjects() {
                 <h2 className="flex items-baseline gap-4 text-2xl font-bold text-heading sm:text-3xl">
                   <span
                     aria-hidden="true"
-                    className="text-4xl font-bold tabular-nums text-accent-text/40 sm:text-5xl"
+                    className="text-4xl font-bold tabular-nums text-accent-text/40 day:text-accent-text/70 sm:text-5xl"
                   >
                     {g + 1}
                   </span>{" "}
@@ -259,7 +259,7 @@ export default function SideProjects() {
                       <h3 className="flex items-baseline gap-3 text-xl font-bold leading-snug text-heading sm:text-2xl">
                         <span
                           aria-hidden="true"
-                          className="shrink-0 font-semibold tabular-nums text-accent-text/40"
+                          className="shrink-0 font-semibold tabular-nums text-accent-text/40 day:text-accent-text/70"
                         >
                           {g + 1}.{i + 1}
                         </span>
@@ -321,7 +321,7 @@ export default function SideProjects() {
                           {title}
                           <span
                             aria-hidden="true"
-                            className="hidden min-w-8 flex-1 border-t border-dashed border-accent/30 md:block"
+                            className="hidden min-w-8 flex-1 border-t border-dashed border-accent/30 day:border-accent/70 md:block"
                           />
                           <div className="shrink-0">{pills}</div>
                         </div>

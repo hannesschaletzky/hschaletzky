@@ -82,9 +82,9 @@ export default function Datenschutz() {
 
       <LegalSection title="5. Cookies und Besucherstatistik">
         <p>
-          Diese Website verwendet keine Cookies. Wählen Sie im Blog eine
-          Darstellung (Tag oder Nacht), merkt sich Ihr Browser diese Wahl lokal;
-          sie wird nicht an mich übertragen.
+          Diese Website verwendet keine Cookies. Wählen Sie auf dieser Website
+          oder im Blog eine Darstellung (hell oder dunkel), merkt sich Ihr
+          Browser diese Wahl lokal; sie wird nicht an mich übertragen.
         </p>
         <p>
           Um zu verstehen, wie die Website genutzt wird, setze ich die

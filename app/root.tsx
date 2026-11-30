@@ -52,6 +52,8 @@ function Document({
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#15233A" />
+        {/* the saved light/dark choice, before the first paint (themeToggle.tsx) */}
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {title && <title>{title}</title>}
         <Meta />
         <Links />
@@ -65,6 +67,8 @@ function Document({
     </html>
   );
 }
+
+const themeInit = `try{if(localStorage.getItem("theme")==="day"){document.documentElement.dataset.theme="day";document.querySelector('meta[name="theme-color"]').setAttribute("content","#F6F1E7")}}catch(e){}`;
 
 // cookieless visitor stats (Plausible, self-hosted on stats.hschaletzky.com).
 // Script and events go through this domain (Caddy forwards /js/pa-* and /api/event),

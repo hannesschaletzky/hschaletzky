@@ -11,7 +11,7 @@ export default function FeatureNumbers({ items }: { items: Item[] }) {
             className="block text-5xl font-bold leading-none text-transparent"
             style={{
               WebkitTextStroke:
-                "1px color-mix(in srgb, var(--color-accent-text) 60%, transparent)",
+                "1px color-mix(in srgb, var(--color-accent-text) var(--deco-strength), transparent)",
             }}
           >
             {String(i + 1).padStart(2, "0")}
