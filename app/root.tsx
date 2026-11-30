@@ -5,7 +5,6 @@ import {
   Links,
   Meta,
   Outlet,
-  redirect,
   Scripts,
   ScrollRestoration,
   useRouteError,
@@ -91,29 +90,32 @@ function Analytics() {
   );
 }
 
-// offer pages that moved under their category on 2026-11-18; old addresses
-// (Google results, ads, shared links) keep working with a permanent redirect
-const moved: Record<string, string> = {
-  "/website-check-up": "/websites/check-up",
-  "/website-erstellen": "/websites/neue-website",
-  "/hosting-wartung": "/websites/hosting-wartung",
-  "/e-mail-einrichtung": "/websites/e-mail-einrichtung",
-  "/google-sichtbarkeit": "/websites/google-sichtbarkeit",
-  "/website-sprechstunde": "/websites/sprechstunde",
-  "/website-sicherheit": "/websites/sicherheit",
-};
+// the website business is closed (2026-11-30): its pages, the guide and the
+// old addresses that once led there answer 410 Gone, so Google drops them
+const gonePrefixes = ["/websites", "/ratgeber"];
+const goneOld = [
+  "/website-check-up",
+  "/website-erstellen",
+  "/hosting-wartung",
+  "/e-mail-einrichtung",
+  "/google-sichtbarkeit",
+  "/website-sprechstunde",
+  "/website-sicherheit",
+];
 
-// runs for every request, also when no route matches; keeps the query (e.g. gclid)
+// runs for every request, also when no route matches
 export function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const en = url.pathname.startsWith("/en/");
   const path = (en ? url.pathname.slice(3) : url.pathname).replace(/\/$/, "");
-  const target = moved[path];
-  if (target) throw redirect(`${en ? "/en" : ""}${target}${url.search}`, 301);
+  const gone =
+    goneOld.includes(path) ||
+    gonePrefixes.some((p) => path === p || path.startsWith(p + "/"));
+  if (gone) throw new Response("Gone", { status: 410 });
   return null;
 }
 
-// the redirect check only matters on the first request, not on every click
+// the 410 check only matters on the first request, not on every click
 export const shouldRevalidate = () => false;
 
 export default function App() {
@@ -128,29 +130,42 @@ export default function App() {
 export function ErrorBoundary() {
   const error = useRouteError();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
+  const gone = isRouteErrorResponse(error) && error.status === 410;
   const lang = useLang();
   const text =
     lang === "de"
       ? {
-          title: notFound ? "Seite nicht gefunden" : "Fehler",
-          label: notFound ? "404" : "Fehler",
-          heading: notFound
-            ? "Diese Seite gibt es nicht."
-            : "Etwas ist schiefgelaufen.",
-          text: notFound
-            ? "Vielleicht ist sie umgezogen. Auf der Startseite finden Sie alles Wichtige."
-            : "Bitte versuchen Sie es gleich noch einmal.",
+          title: gone
+            ? "Seite entfernt"
+            : notFound
+              ? "Seite nicht gefunden"
+              : "Fehler",
+          label: gone ? "410" : notFound ? "404" : "Fehler",
+          heading: gone
+            ? "Dieses Angebot gibt es nicht mehr."
+            : notFound
+              ? "Diese Seite gibt es nicht."
+              : "Etwas ist schiefgelaufen.",
+          text: gone
+            ? "Ich biete keine Websites mehr an. Auf der Startseite finden Sie, was ich heute mache: Cloud und Integrationen."
+            : notFound
+              ? "Vielleicht ist sie umgezogen. Auf der Startseite finden Sie alles Wichtige."
+              : "Bitte versuchen Sie es gleich noch einmal.",
           back: "Zur Startseite",
         }
       : {
-          title: notFound ? "Page not found" : "Error",
-          label: notFound ? "404" : "Error",
-          heading: notFound
-            ? "This page doesn't exist."
-            : "Something went wrong.",
-          text: notFound
-            ? "Maybe it moved. You'll find everything important on the home page."
-            : "Please try again in a moment.",
+          title: gone ? "Page removed" : notFound ? "Page not found" : "Error",
+          label: gone ? "410" : notFound ? "404" : "Error",
+          heading: gone
+            ? "This offer is no longer available."
+            : notFound
+              ? "This page doesn't exist."
+              : "Something went wrong.",
+          text: gone
+            ? "I no longer offer websites. The home page shows what I do today: cloud and integrations."
+            : notFound
+              ? "Maybe it moved. You'll find everything important on the home page."
+              : "Please try again in a moment.",
           back: "Back to the start",
         };
 

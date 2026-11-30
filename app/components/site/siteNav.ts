@@ -1,17 +1,15 @@
 import { localize, type Lang } from "~/i18n";
 
-// main links shown in the desktop header (the guide sits on /websites instead)
+// main links shown in the desktop header
 export function getSiteNav(lang: Lang) {
   if (lang === "de") {
     return [
       { label: "Cloud & Integrationen", href: "/cloud" },
-      { label: "Websites", href: "/websites" },
       { label: "Über mich", href: "/about" },
     ];
   }
   return [
     { label: "Cloud & Integrations", href: "/en/cloud" },
-    { label: "Websites", href: "/en/websites" },
     { label: "About", href: "/en/about" },
   ];
 }
@@ -46,45 +44,6 @@ export function getSiteMap(lang: Lang): { title: string; links: SiteLink[] }[] {
           label: de ? "Betrieb & Rufbereitschaft" : "Operations & on-call",
           href: localize("/cloud/betrieb", lang),
         },
-      ],
-    },
-    {
-      title: "Websites",
-      links: [
-        {
-          label: de ? "Übersicht" : "Overview",
-          href: localize("/websites", lang),
-        },
-        {
-          label: "Check-up",
-          href: localize("/websites/check-up", lang),
-        },
-        {
-          label: de ? "Neue Website" : "New website",
-          href: localize("/websites/neue-website", lang),
-        },
-        {
-          label: de ? "Hosting & Wartung" : "Hosting & maintenance",
-          href: localize("/websites/hosting-wartung", lang),
-        },
-        {
-          label: de ? "E-Mail-Einrichtung" : "Email setup",
-          href: localize("/websites/e-mail-einrichtung", lang),
-        },
-        {
-          label: de ? "Google-Sichtbarkeit" : "Google visibility",
-          href: localize("/websites/google-sichtbarkeit", lang),
-        },
-        {
-          label: de ? "Sprechstunde" : "Office hours",
-          href: localize("/websites/sprechstunde", lang),
-        },
-        {
-          label: de ? "Website-Sicherheit" : "Website security",
-          href: localize("/websites/sicherheit", lang),
-        },
-        // the guide exists in German only
-        ...(de ? [{ label: "Ratgeber", href: "/ratgeber" }] : []),
       ],
     },
     {
@@ -153,11 +112,7 @@ export const legalPaths = ["/impressum", "/datenschutz", "/widerruf"];
 
 // German-only pages: the language switch leads to the English start page
 export function isGermanOnly(pathname: string) {
-  return (
-    legalPaths.includes(pathname) ||
-    pathname === "/ratgeber" ||
-    pathname.startsWith("/ratgeber/")
-  );
+  return legalPaths.includes(pathname);
 }
 
 export function getLegalLinks(lang: Lang) {

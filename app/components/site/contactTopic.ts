@@ -16,32 +16,15 @@ function topics(lang: Lang): Topic[] {
       label: link.label,
       parts: link.href.split("/").filter(Boolean),
     }))
-    .filter(({ parts }) => /^(cloud|websites)$/.test(parts.at(-2) ?? ""))
-    .map(({ label, parts }) => ({ slug: parts.at(-1)!, label }))
-    .concat(extraTopics.map((t) => ({ slug: t.slug, label: t.label[lang] })));
+    .filter(({ parts }) => /^cloud$/.test(parts.at(-2) ?? ""))
+    .map(({ label, parts }) => ({ slug: parts.at(-1)!, label }));
 }
-
-// packages without a page of their own, e.g. the small package on
-// /websites/google-sichtbarkeit (its button links to /contact?thema=…)
-const extraTopics: { slug: string; label: Record<Lang, string> }[] = [
-  {
-    slug: "google-unternehmensprofil",
-    label: { de: "Google-Unternehmensprofil", en: "Google Business Profile" },
-  },
-];
-
-const fullNames: Record<string, Record<Lang, string>> = {
-  "check-up": { de: "Website-Check-up", en: "Website check-up" },
-  sprechstunde: { de: "Website-Sprechstunde", en: "Website office hours" },
-};
 
 export function contactLinks(lang: Lang, topic?: Topic) {
   const contact = localize("/contact", lang);
   if (!topic) return { cal: calUrl, mail: `mailto:${mail}`, contact };
-  // in the inbox the short menu names lack context, so these get their full name
-  const full = fullNames[topic.slug]?.[lang] ?? topic.label;
   const text = encodeURIComponent(
-    `${lang === "de" ? "Anfrage" : "Inquiry"}: ${full}`,
+    `${lang === "de" ? "Anfrage" : "Inquiry"}: ${topic.label}`,
   );
   return {
     // cal.com fills the notes field of the booking form from ?notes=

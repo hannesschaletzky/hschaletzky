@@ -127,56 +127,15 @@ export const businessJsonLd = (lang: Lang) => ({
       "@type": "OfferCatalog",
       name: lang === "de" ? "Leistungen" : "Services",
       itemListElement: [
+        offer(lang === "de" ? "Architektur-Review" : "Architecture review"),
+        offer(lang === "de" ? "Systemintegration" : "System integration"),
+        offer(lang === "de" ? "Migration nach AWS" : "Migration to AWS"),
         offer(
-          lang === "de"
-            ? "Integrations- & Cloud-Projekte"
-            : "Integration & cloud projects",
-        ),
-        offer(
-          lang === "de" ? "Website-Check-up" : "Website check-up",
-          250,
-          true,
-        ),
-        offer(
-          lang === "de" ? "Website-Erstellung" : "Website creation",
-          599,
-          true,
-        ),
-        offer(
-          lang === "de" ? "Hosting & Wartung" : "Hosting & maintenance",
-          25,
-          true,
-          "month",
-        ),
-        offer(lang === "de" ? "E-Mail-Einrichtung" : "Email setup", 249, true),
-        offer(
-          lang === "de"
-            ? "Google-Unternehmensprofil"
-            : "Google Business Profile",
-          149,
-          true,
-        ),
-        offer(
-          lang === "de" ? "Google-Sichtbarkeit" : "Google visibility",
-          390,
-          true,
-        ),
-        offer(
-          lang === "de" ? "Website-Sprechstunde" : "Website office hours",
-          71.4,
-          true,
-          "hour",
+          lang === "de" ? "Betrieb & Rufbereitschaft" : "Operations & on-call",
         ),
       ],
     },
-    knowsAbout: [
-      "System integration",
-      "AWS",
-      "Node.js",
-      "TypeScript",
-      "Websites",
-      "Web hosting",
-    ],
+    knowsAbout: ["System integration", "AWS", "Node.js", "TypeScript"],
   },
 });
 

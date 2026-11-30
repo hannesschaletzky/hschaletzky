@@ -75,20 +75,6 @@ const groups: { title: L; projects: Project[] }[] = [
         },
         stack: ["React Router", "TypeScript", "Hetzner", "OpenTofu"],
       },
-      {
-        repos: ["physio-musterfrau", "sv-musterstadt", "tischlerei-mustermann"],
-        title: { de: "Drei Beispiel-Websites", en: "Three sample websites" },
-        text: {
-          de: "Für eine Physiopraxis, einen Sportverein und eine Tischlerei, damit Kunden sehen, wie ihre Website aussehen könnte.",
-          en: "For a physiotherapy practice, a sports club and a carpentry workshop, so clients can see what their website could look like.",
-        },
-        stack: ["Astro", "TypeScript", "Docker"],
-        linkLabels: [
-          { de: "Physiopraxis", en: "Physiotherapy" },
-          { de: "Sportverein", en: "Sports club" },
-          { de: "Tischlerei", en: "Carpentry" },
-        ],
-      },
     ],
   },
   {

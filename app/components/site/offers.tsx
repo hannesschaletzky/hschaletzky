@@ -1,58 +1,52 @@
+import ArrowLink from "~/components/site/arrowLink";
 import SectionHeading from "~/components/site/sectionHeading";
 import { localize, useLang } from "~/i18n";
 
-// slim version of the two service cards
+// the four services on the start page, one card each, leading to its page. The
+// sentences are the first ones of each page's hero, so both say the same
 const offers = {
   de: [
     {
-      eyebrow: "Für Unternehmen",
-      title: "Cloud & Integrationen",
-      items: [
-        "Architektur-Review & Beratung",
-        "Systemintegration & Datenflüsse",
-        "Migration nach AWS",
-        "Betrieb & Rufbereitschaft",
-      ],
-      href: "/cloud",
-      cta: "Mehr zu Cloud & Integrationen",
+      title: "Architektur-Review",
+      text: "Ich schaue mir Ihr System, Ihre Infrastruktur oder Ihre Pläne an und zeige Ihnen, wo Sie stehen und was die sinnvollen nächsten Schritte sind.",
+      href: "/cloud/architektur-review",
     },
     {
-      eyebrow: "Für kleine Unternehmen & Vereine",
-      title: "Website · Hosting · Wartung",
-      items: [
-        "Check-up – 250 € inkl. 19 % MwSt.",
-        "Neue Website – ab 599 € inkl. 19 % MwSt.",
-        "Hosting & Wartung – ab 25 € im Monat inkl. 19 % MwSt.",
-        "E-Mail, Google-Sichtbarkeit & Sprechstunde",
-      ],
-      href: "/websites",
-      cta: "Mehr zu Websites",
+      title: "Systemintegration",
+      text: "Ich verbinde ITSM, MDM und Microsoft-Umgebungen, damit Daten automatisch dort ankommen, wo sie gebraucht werden.",
+      href: "/cloud/systemintegration",
+    },
+    {
+      title: "Migration nach AWS",
+      text: "Ich ziehe Ihre Anwendung in eine eigene AWS-Umgebung um, die als Code beschrieben, getrennt nach Test und Produktion und überwacht ist.",
+      href: "/cloud/aws-migration",
+    },
+    {
+      title: "Betrieb & Rufbereitschaft",
+      text: "Ich behalte Ihr System im Blick und kümmere mich, wenn etwas hakt. Auf Wunsch auch nachts und am Wochenende.",
+      href: "/cloud/betrieb",
     },
   ],
   en: [
     {
-      eyebrow: "For companies",
-      title: "Cloud & Integrations",
-      items: [
-        "Architecture review & consulting",
-        "System integration & data flows",
-        "Migration to AWS",
-        "Operations & on-call",
-      ],
-      href: "/cloud",
-      cta: "More about cloud & integrations",
+      title: "Architecture review",
+      text: "I look at your system, your infrastructure or your plans and show you where you stand and what sensible next steps are.",
+      href: "/cloud/architektur-review",
     },
     {
-      eyebrow: "For small businesses & clubs",
-      title: "Website · Hosting · Maintenance",
-      items: [
-        "Check-up – 250 € incl. 19 % VAT",
-        "New website – from 599 € incl. 19 % VAT",
-        "Hosting & maintenance – from 25 € a month incl. 19 % VAT",
-        "Email, Google visibility & office hours",
-      ],
-      href: "/websites",
-      cta: "More about websites",
+      title: "System integration",
+      text: "I connect ITSM, MDM and Microsoft environments so data arrives automatically where it's needed.",
+      href: "/cloud/systemintegration",
+    },
+    {
+      title: "Migration to AWS",
+      text: "I move your application into its own AWS environment, described as code, separated into testing and production, and monitored.",
+      href: "/cloud/aws-migration",
+    },
+    {
+      title: "Operations & on-call",
+      text: "I keep an eye on your system and take care of it when something gets stuck. At night and on weekends too, if you like.",
+      href: "/cloud/betrieb",
     },
   ],
 };
@@ -70,28 +64,19 @@ export default function Offers() {
             // the whole card is clickable: the link's ::after covers the card, so
             // screen readers still announce just the one link
             <article
-              key={offer.title}
+              key={offer.href}
               className="group relative flex flex-col rounded-2xl border border-white/10 bg-navy-light p-8 transition hover:-translate-y-0.5 hover:border-teal/50 has-[a:focus-visible]:border-teal"
             >
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
-                {offer.eyebrow}
-              </p>
-              <h3 className="mt-3 text-2xl font-bold text-white group-hover:text-teal-light">
+              <h3 className="text-2xl font-bold text-white group-hover:text-teal-light">
                 {offer.title}
               </h3>
-              <ul className="mt-6 flex-1 space-y-2">
-                {offer.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-white">
-                    <span className="text-teal">—</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-3 flex-1 leading-relaxed">{offer.text}</p>
               <a
                 href={localize(offer.href, lang)}
-                className="mt-8 font-semibold text-teal after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-hidden group-hover:text-teal-light"
+                className="mt-6 font-semibold text-teal after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-hidden group-hover:text-teal-light"
               >
-                {offer.cta}{" "}
+                {lang === "de" ? "Mehr erfahren" : "Learn more"}
+                <span className="sr-only">: {offer.title}</span>{" "}
                 <span
                   aria-hidden="true"
                   className="inline-block transition-transform group-hover:translate-x-1"
@@ -102,6 +87,11 @@ export default function Offers() {
             </article>
           ))}
         </div>
+        <ArrowLink href={localize("/cloud", lang)}>
+          {lang === "de"
+            ? "Alles zu Cloud & Integrationen"
+            : "All about cloud & integrations"}
+        </ArrowLink>
       </div>
     </section>
   );

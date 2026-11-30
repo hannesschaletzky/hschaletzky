@@ -9,16 +9,16 @@ import Testimonials from "~/components/site/testimonials";
 import { langFromParams, langLoader, localize, useLang } from "~/i18n";
 import { primaryButton } from "~/components/site/buttons";
 
-// index: hero with the mountains, testimonials, the two offers and contact
+// index: hero with the mountains, testimonials, the offer and contact
 
 export const loader = langLoader;
 
 const text = {
   de: {
-    title: "Hannes Schaletzky | Cloud, Integrationen & Websites",
+    title: "Hannes Schaletzky | Cloud & Integrationen",
     description:
-      "Software Engineer aus Berlin, im DACH-Raum remote oder vor Ort: Cloud- und Integrationslösungen mit Node.js/TypeScript und AWS, dazu Websites und Hosting.",
-    heading: "Cloud, Integrationen &\u00a0Websites,",
+      "Software Engineer aus Berlin, im DACH-Raum remote oder vor Ort: Cloud- und Integrationslösungen mit Node.js/TypeScript und AWS.",
+    heading: "Cloud & Integrationen,",
     highlight: "die zuverlässig laufen.",
     intro:
       "Ich bin Hannes, freiberuflicher Software Engineer. Ich begleite Sie vom ersten Konzept bis zum laufenden Betrieb.",
@@ -28,8 +28,8 @@ const text = {
   en: {
     title: "Hannes Schaletzky | Freelance Software Engineer",
     description:
-      "Software engineer from Berlin, remote or on-site in the DACH region: cloud and integration solutions with Node.js/TypeScript and AWS, plus websites.",
-    heading: "Cloud, integrations &\u00a0websites",
+      "Software engineer from Berlin, remote or on-site in the DACH region: cloud and integration solutions with Node.js/TypeScript and AWS.",
+    heading: "Cloud & integrations",
     highlight: "that just keep running.",
     intro:
       "I'm Hannes, a freelance software engineer. I work with you from the first concept to day-to-day operation.",
