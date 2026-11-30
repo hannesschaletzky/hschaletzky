@@ -76,7 +76,7 @@ export default function ContactBox({
               </a>
             )}
             <div>
-              <h2 className="text-3xl font-bold leading-tight text-white">
+              <h2 className="text-balance text-3xl font-bold leading-tight text-white">
                 {de ? "Lassen Sie uns sprechen." : "Let's talk."}
               </h2>
               <p className="mt-3 max-w-xl text-lg text-slate-300">

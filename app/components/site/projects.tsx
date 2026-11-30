@@ -129,12 +129,19 @@ export function ProjectCards({
                 {project.client}
               </p>
             </div>
-            <h3 className="mt-6 text-2xl font-bold text-white">{item.title}</h3>
+            <h3 className="mt-6 text-balance text-2xl font-bold text-white">
+              {item.title}
+            </h3>
             <p className="mt-3 max-w-3xl leading-relaxed">{item.text}</p>
-            {/* the links sit above the line, so the checks stay level in all cards */}
-            <div className="mt-5 flex flex-1 flex-wrap content-start gap-2">
-              {links?.(id)}
-            </div>
+            {/* the links sit above the line, so the checks stay level in all
+                cards; without links only the spacer, no empty button row */}
+            {links ? (
+              <div className="mt-5 flex flex-1 flex-wrap content-start gap-2">
+                {links(id)}
+              </div>
+            ) : (
+              <div className="flex-1" />
+            )}
             <ul className="mt-8 grid gap-3 border-t border-white/10 pt-6">
               {item.facts.map((fact) => (
                 <li

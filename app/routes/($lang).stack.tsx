@@ -96,8 +96,8 @@ const focus: {
   {
     title: { de: "Web & Frontend", en: "Web & frontend" },
     text: {
-      de: "Schnelle, moderne Websites und Web-Apps, die auf jedem Handy gut aussehen, von der Onepager-Website bis zur Oberfläche einer Plattform. Gehostet in Deutschland und bei Google gut auffindbar.",
-      en: "Fast, modern websites and web apps that look good on every phone, from a one-page website to the interface of a platform. Hosted in Germany and easy to find on Google.",
+      de: "Web-Apps und Oberflächen für Plattformen, schnell und auf jedem Gerät gut bedienbar.",
+      en: "Web apps and interfaces for platforms, fast and easy to use on any device.",
     },
     items: [
       "Next.js",
@@ -105,9 +105,7 @@ const focus: {
       "React",
       "Astro",
       "Tailwind",
-      "WordPress",
       "Hetzner Cloud",
-      "Google Search Console",
     ],
   },
   {

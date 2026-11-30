@@ -61,23 +61,6 @@ type Project = {
 // grouped by kind instead of one long list; inside a group, live ones first
 const groups: { title: L; projects: Project[] }[] = [
   {
-    title: { de: "Websites", en: "Websites" },
-    projects: [
-      {
-        repos: ["hschaletzky"],
-        title: {
-          de: "Diese Website auf eigenem Server",
-          en: "This website on its own server",
-        },
-        text: {
-          de: "Die Seite, auf der Sie gerade sind: eigener Server bei Hetzner, Infrastruktur als Code und ein automatisches Deployment bei jeder Änderung.",
-          en: "The site you're on right now: its own server at Hetzner, infrastructure as code and an automatic deployment on every change.",
-        },
-        stack: ["React Router", "TypeScript", "Hetzner", "OpenTofu"],
-      },
-    ],
-  },
-  {
     title: { de: "Web-Apps & Spiele", en: "Web apps & games" },
     projects: [
       {
@@ -142,6 +125,18 @@ const groups: { title: L; projects: Project[] }[] = [
   {
     title: { de: "Tools & Infrastruktur", en: "Tools & infrastructure" },
     projects: [
+      {
+        repos: ["hschaletzky"],
+        title: {
+          de: "Diese Website auf eigenem Server",
+          en: "This website on its own server",
+        },
+        text: {
+          de: "Die Seite, auf der Sie gerade sind: eigener Server bei Hetzner, Infrastruktur als Code und ein automatisches Deployment bei jeder Änderung.",
+          en: "The site you're on right now: its own server at Hetzner, infrastructure as code and an automatic deployment on every change.",
+        },
+        stack: ["React Router", "TypeScript", "Hetzner", "OpenTofu"],
+      },
       {
         repos: ["beachstats_scraper"],
         title: {

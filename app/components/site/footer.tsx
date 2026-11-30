@@ -16,7 +16,9 @@ export default function Footer() {
           {getSiteMap(lang).map((group) => (
             <nav key={group.title} aria-label={group.title}>
               {/* the heading leads to the group's main page (its first link) */}
-              <p className="text-xs font-semibold uppercase tracking-[0.2em]">
+              {/* on phones two lines high, so the links of both columns start
+                  level even when a heading wraps */}
+              <p className="flex min-h-14 items-end text-xs font-semibold uppercase tracking-[0.2em] lg:block lg:min-h-0">
                 <a
                   href={group.links[0].href}
                   className="inline-block py-3 text-teal hover:text-teal-light lg:py-0"

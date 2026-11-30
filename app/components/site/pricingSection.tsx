@@ -57,7 +57,10 @@ function Features({
       </p>
       <ul className="mt-4 space-y-3">
         {items.map((feature) => (
-          <li key={feature} className="flex gap-3 text-left leading-relaxed">
+          <li
+            key={feature}
+            className="flex gap-3 text-pretty text-left leading-relaxed"
+          >
             <span aria-hidden="true" className="w-3 shrink-0 text-teal">
               ✓
             </span>
