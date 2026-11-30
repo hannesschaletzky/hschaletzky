@@ -10,24 +10,24 @@ export const loader = langLoader;
 
 const text = {
   de: {
-    title: "Technologien für Cloud, Websites & KI | Hannes Schaletzky",
+    title: "Technologien für Cloud, Integration & KI | Hannes Schaletzky",
     description:
-      "Die Technologien, mit denen Hannes Schaletzky arbeitet: AWS, Node.js/TypeScript, Integration & Daten, Websites, KI & Automatisierung, CI/CD, Tests und Betrieb.",
+      "Die Technologien, mit denen Hannes Schaletzky arbeitet: AWS, Node.js/TypeScript, Integration & Daten, KI & Automatisierung, CI/CD, Tests und Betrieb.",
     title1: "Werkzeuge, auf die ich",
     highlight: "mich verlassen kann.",
     cta: "Über Ihr Projekt sprechen",
     intro:
-      "Ein Überblick über die Technologien, mit denen ich arbeite, von der Cloud über Websites bis zu KI.",
+      "Ein Überblick über die Technologien, mit denen ich arbeite, von der Cloud über Integrationen bis zu KI.",
   },
   en: {
-    title: "Tech Stack for Cloud, Websites & AI | Hannes Schaletzky",
+    title: "Tech Stack for Cloud, Integration & AI | Hannes Schaletzky",
     description:
-      "The tech Hannes Schaletzky works with: AWS, Node.js/TypeScript, integration & data, websites, AI & automation, CI/CD, testing and operations.",
+      "The tech Hannes Schaletzky works with: AWS, Node.js/TypeScript, integration & data, AI & automation, CI/CD, testing and operations.",
     title1: "Tools I trust",
     highlight: "in production.",
     cta: "Talk about your project",
     intro:
-      "An overview of the technologies I work with, from the cloud to websites and AI.",
+      "An overview of the technologies I work with, from the cloud to integrations and AI.",
   },
 };
 
