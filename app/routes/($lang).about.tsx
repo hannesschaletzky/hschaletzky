@@ -453,8 +453,9 @@ export default function About() {
                     <div className="relative h-full rounded-lg border border-navy/20">
                       {/* room at the bottom for the seal, so the last line stays free; on
                           tablets (two narrow cards) room at the top for the
-                          tilted photo */}
-                      <div className="h-full px-6 pb-14 pt-12 text-center sm:px-10 sm:pb-10 sm:pt-8 md:pt-20 lg:pt-8">
+                          tilted photo; from lg the text keeps clear of the photo on the
+                          right */}
+                      <div className="h-full px-6 pb-14 pt-12 text-center sm:px-10 sm:pb-10 sm:pt-8 md:pt-20 lg:pr-20 lg:pt-8">
                         <h3 className="font-serif text-3xl text-navy sm:text-4xl md:text-3xl lg:text-4xl">
                           {license.title[lang]}
                         </h3>

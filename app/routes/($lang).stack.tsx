@@ -99,14 +99,7 @@ const focus: {
       de: "Web-Apps und Oberflächen für Plattformen, schnell und auf jedem Gerät gut bedienbar.",
       en: "Web apps and interfaces for platforms, fast and easy to use on any device.",
     },
-    items: [
-      "Next.js",
-      "React Router",
-      "React",
-      "Astro",
-      "Tailwind",
-      "Hetzner Cloud",
-    ],
+    items: ["Next.js", "React Router", "React", "Tailwind"],
   },
   {
     title: { de: "KI & Automatisierung", en: "AI & automation" },
@@ -128,6 +121,7 @@ const focus: {
     },
     items: [
       "Docker",
+      "Hetzner Cloud",
       "GitHub Actions",
       "Playwright",
       "Jest",

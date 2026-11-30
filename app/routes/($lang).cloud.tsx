@@ -215,7 +215,7 @@ const text = {
         note: "after a free intro call",
       },
       {
-        title: "On call",
+        title: "On demand",
         text: "For questions and smaller tasks. You get in touch when you need me, and I bill by the hour.",
         billing: "Hourly",
         note: "based on actual effort",
