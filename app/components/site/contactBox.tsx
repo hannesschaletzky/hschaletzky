@@ -36,8 +36,10 @@ export default function ContactBox({
         }}
         className="px-4 sm:px-6"
       >
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-8 py-10 sm:pr-12 border border-line/10 bg-band day:bg-surface md:pl-0">
-          <Peak className="pointer-events-none absolute -bottom-16 -right-10 h-60 w-auto text-page/60" />
+        {/* by day pure white with a soft warm shadow: the off-white footer and
+            the beige band would swallow it; the peak a darker beige */}
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-8 py-10 sm:pr-12 border border-line/10 bg-band day:bg-white day:shadow-xl day:shadow-accent-text/10 md:pl-0">
+          <Peak className="pointer-events-none absolute -bottom-16 -right-10 h-60 w-auto text-page/60 day:text-[#e6d8bf]" />
           <div className="relative grid gap-10 md:grid-cols-[18.5rem_1fr] md:items-center md:gap-0">
             {onAbout ? (
               // on /about itself the photo alone: a link to the page you're on
