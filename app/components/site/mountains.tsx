@@ -27,11 +27,11 @@ export default function Mountains({
       >
         <path
           d="M0 400 L180 260 L300 320 L460 220 L600 290 L760 200 L900 280 L1050 240 L1200 300 L1200 400Z"
-          className="fill-navy-light"
+          className="fill-mountain-back"
         />
         <path
           d="M0 400 L240 320 L420 350 L600 300 L780 350 L960 310 L1200 370 L1200 400Z"
-          className="fill-navy-lighter"
+          className="fill-mountain-front"
         />
       </svg>
       <svg
@@ -41,11 +41,11 @@ export default function Mountains({
         }`}
         aria-hidden="true"
       >
-        <path d="M380 400 L600 140 L820 400Z" className="fill-navy-lighter" />
+        <path d="M380 400 L600 140 L820 400Z" className="fill-mountain-front" />
         {/* the "A" of the HASC wordmark in the header */}
         <path
           d="M469.5 400 L600 160 L730.5 400 L704 400 L600 208.7 L496 400Z"
-          className="fill-teal"
+          className="fill-peak"
         />
       </svg>
     </>

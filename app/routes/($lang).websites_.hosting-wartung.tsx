@@ -322,7 +322,7 @@ export default function HostingWartung() {
       <Section
         eyebrow={t.servicesEyebrow}
         heading={t.servicesHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureStrokes items={t.services} columns={4} />
       </Section>
@@ -331,7 +331,7 @@ export default function HostingWartung() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>
@@ -350,7 +350,7 @@ export default function HostingWartung() {
         }}
       />
 
-      <ReferencesSection className="bg-navy-lighter" />
+      <ReferencesSection className="bg-band" />
     </OfferPage>
   );
 }

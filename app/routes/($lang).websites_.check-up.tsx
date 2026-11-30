@@ -341,7 +341,7 @@ export default function WebsiteCheckUp() {
       faq={{ heading: t.faqHeading, faqs: t.faqs }}
     >
       {/* sample report: text left, three pages fanned out right */}
-      <section className="bg-navy-lighter">
+      <section className="bg-band">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow={t.reportEyebrow}>
@@ -352,17 +352,17 @@ export default function WebsiteCheckUp() {
               {t.reportFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-xl border border-white/10 px-4 py-3"
+                  className="rounded-xl border border-line/10 px-4 py-3"
                 >
                   <dt className="sr-only">{fact.label}</dt>
-                  <dd className="text-3xl font-bold text-white">
+                  <dd className="text-3xl font-bold text-heading">
                     {fact.value}
                   </dd>
                   <dd className="text-sm">{fact.label}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-sm text-slate-400">{t.reportFactsNote}</p>
+            <p className="mt-3 text-sm text-ink-muted">{t.reportFactsNote}</p>
             <div className="mt-8">
               <a
                 href={reportPdf}
@@ -405,7 +405,7 @@ export default function WebsiteCheckUp() {
       {/* areas */}
       <Section eyebrow={t.areasEyebrow} heading={t.areasHeading}>
         <FeatureTable items={t.areas} />
-        <p className="mt-8 max-w-3xl leading-relaxed text-slate-400">
+        <p className="mt-8 max-w-3xl leading-relaxed text-ink-muted">
           {t.tools}
         </p>
       </Section>
@@ -414,7 +414,7 @@ export default function WebsiteCheckUp() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

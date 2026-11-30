@@ -114,7 +114,7 @@ export function ProjectCards({
         return (
           <article
             key={id}
-            className="flex flex-col rounded-2xl border border-white/10 bg-navy-light p-8"
+            className="flex flex-col rounded-2xl border border-line/10 bg-surface p-8"
           >
             <div className="flex items-center gap-4">
               <img
@@ -125,11 +125,11 @@ export function ProjectCards({
                 alt=""
                 className="h-10 w-auto rounded-lg"
               />
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
                 {project.client}
               </p>
             </div>
-            <h3 className="mt-6 text-balance text-2xl font-bold text-white">
+            <h3 className="mt-6 text-balance text-2xl font-bold text-heading">
               {item.title}
             </h3>
             <p className="mt-3 max-w-3xl leading-relaxed">{item.text}</p>
@@ -142,13 +142,13 @@ export function ProjectCards({
             ) : (
               <div className="flex-1" />
             )}
-            <ul className="mt-8 grid gap-3 border-t border-white/10 pt-6">
+            <ul className="mt-8 grid gap-3 border-t border-line/10 pt-6">
               {item.facts.map((fact) => (
                 <li
                   key={fact}
-                  className="flex items-start gap-2 font-semibold text-white"
+                  className="flex items-start gap-2 font-semibold text-heading"
                 >
-                  <span aria-hidden="true" className="text-teal">
+                  <span aria-hidden="true" className="text-accent-text">
                     ✓
                   </span>
                   {fact}

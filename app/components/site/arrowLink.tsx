@@ -11,7 +11,7 @@ export default function ArrowLink({
   return (
     <a
       href={href}
-      className="group mt-8 inline-block font-semibold text-teal hover:text-teal-light"
+      className="group mt-8 inline-block font-semibold text-accent-text hover:text-accent-text-hover"
     >
       {children}{" "}
       <span

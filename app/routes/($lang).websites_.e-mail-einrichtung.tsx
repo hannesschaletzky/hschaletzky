@@ -282,7 +282,7 @@ export default function EMailEinrichtung() {
       <Section
         eyebrow={t.includedEyebrow}
         heading={t.includedHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureHeadlines items={t.included} />
       </Section>
@@ -290,7 +290,7 @@ export default function EMailEinrichtung() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

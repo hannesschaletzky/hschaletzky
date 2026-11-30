@@ -24,14 +24,14 @@ export default function CallBar({ calHref }: { calHref: string }) {
       {/* room for the bar, so it never covers the footer */}
       <div aria-hidden="true" className="h-20 sm:hidden" />
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-navy/95 px-4 py-3 backdrop-blur-sm transition-transform duration-300 sm:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-line/10 bg-page/95 px-4 py-3 backdrop-blur-sm transition-transform duration-300 sm:hidden ${
           shown ? "translate-y-0" : "translate-y-full"
         }`}
       >
         <div className="mx-auto flex max-w-md gap-3">
           <a
             href={phone.href}
-            className="flex-1 rounded-full border border-white/25 py-3 text-center font-semibold text-white"
+            className="flex-1 rounded-full border border-line/25 py-3 text-center font-semibold text-heading"
           >
             {de ? "Anrufen" : "Call"}
           </a>
@@ -39,7 +39,7 @@ export default function CallBar({ calHref }: { calHref: string }) {
             href={calHref}
             target="_blank"
             rel="noreferrer"
-            className="flex-[1.4] rounded-full bg-teal py-3 text-center font-semibold text-navy"
+            className="flex-[1.4] rounded-full bg-accent py-3 text-center font-semibold text-on-accent"
           >
             {de ? "Erstgespräch buchen" : "Book a call"}
           </a>

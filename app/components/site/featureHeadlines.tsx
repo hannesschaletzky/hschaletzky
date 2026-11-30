@@ -12,14 +12,14 @@ export default function FeatureHeadlines({ items }: { items: Item[] }) {
           <div className="inline sm:flex sm:items-center sm:gap-5">
             <span
               aria-hidden="true"
-              className="hidden w-6 shrink-0 text-sm font-semibold tabular-nums text-teal sm:block"
+              className="hidden w-6 shrink-0 text-sm font-semibold tabular-nums text-accent-text sm:block"
             >
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 className="inline font-bold text-white after:content-[':'] sm:block sm:text-3xl sm:after:content-none">
+            <h3 className="inline font-bold text-heading after:content-[':'] sm:block sm:text-3xl sm:after:content-none">
               {item.title}
             </h3>
-            <span className="hidden h-px min-w-8 flex-1 bg-white/15 sm:block" />
+            <span className="hidden h-px min-w-8 flex-1 bg-line/15 sm:block" />
           </div>{" "}
           <p className="inline max-w-4xl sm:mt-2 sm:block sm:pl-11">
             {item.text}

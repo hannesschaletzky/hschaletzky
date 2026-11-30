@@ -120,7 +120,7 @@ export default function Testimonials({
             {lang === "de" ? "Was Kunden sagen." : "What clients say."}
           </span>
         </SectionHeading>
-        <div className="divide-y divide-white/10 border-y border-white/10">
+        <div className="divide-y divide-line/10 border-y border-line/10">
           {shown.map((testimonial) => (
             <figure
               key={testimonial.name}
@@ -140,7 +140,7 @@ export default function Testimonials({
                   // no logo: the initial in a circle, like on Google
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal/15 font-bold text-teal"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 font-bold text-accent-text"
                   >
                     {testimonial.name[0]}
                   </span>
@@ -152,31 +152,31 @@ export default function Testimonials({
                     rel="noreferrer"
                     className="group block"
                   >
-                    <span className="flex items-center gap-1.5 font-semibold text-white transition-colors group-hover:text-teal-light">
+                    <span className="flex items-center gap-1.5 font-semibold text-heading transition-colors group-hover:text-accent-text-hover">
                       {testimonial.name}
                       <span
                         aria-hidden="true"
-                        className="text-teal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className="text-accent-text transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       >
                         ↗
                       </span>
                     </span>
-                    <span className="block text-sm text-slate-400">
+                    <span className="block text-sm text-ink-muted">
                       {testimonial.role[lang]}
                     </span>
                   </a>
                 ) : (
                   <span className="block">
-                    <span className="block font-semibold text-white">
+                    <span className="block font-semibold text-heading">
                       {testimonial.name}
                     </span>
-                    <span className="block text-sm text-slate-400">
+                    <span className="block text-sm text-ink-muted">
                       {testimonial.role[lang]}
                     </span>
                   </span>
                 )}
               </figcaption>
-              <blockquote className="border-l border-teal pl-6 text-lg leading-relaxed text-slate-100 sm:text-xl sm:leading-relaxed">
+              <blockquote className="border-l border-accent pl-6 text-lg leading-relaxed text-ink-bright sm:text-xl sm:leading-relaxed">
                 {lang === "de" ? "„" : "“"}
                 {
                   (short && testimonial.short

@@ -230,36 +230,36 @@ export default function SideProjects() {
         </PageHero>
 
         {/* chapters with a timeline: title, a dashed line to the tools, text and links */}
-        <section className="bg-navy-lighter">
+        <section className="bg-band">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             {groups.map((group, g) => (
               // one thin line per chapter, the projects inside are held together
               // by whitespace only
               <div
                 key={group.title.en}
-                className="border-t border-white/15 pb-14 pt-10 last:pb-0"
+                className="border-t border-line/15 pb-14 pt-10 last:pb-0"
               >
                 {/* numbered like chapters: 1 Websites, then 1.1, 1.2 … */}
-                <h2 className="flex items-baseline gap-4 text-2xl font-bold text-white sm:text-3xl">
+                <h2 className="flex items-baseline gap-4 text-2xl font-bold text-heading sm:text-3xl">
                   <span
                     aria-hidden="true"
-                    className="text-4xl font-bold tabular-nums text-teal/40 sm:text-5xl"
+                    className="text-4xl font-bold tabular-nums text-accent-text/40 sm:text-5xl"
                   >
                     {g + 1}
                   </span>{" "}
                   {group.title[lang]}
                 </h2>
                 {/* the projects hang off one teal line per chapter */}
-                <div className="mt-8 ml-1.5 space-y-12 border-l-2 border-teal/30 pl-8">
+                <div className="mt-8 ml-1.5 space-y-12 border-l-2 border-accent/30 pl-8">
                   {group.projects.map((project, i) => {
                     const d = details(project);
                     const title = (
                       // number and title side by side: a second line starts
                       // under the title, not under the number
-                      <h3 className="flex items-baseline gap-3 text-xl font-bold leading-snug text-white sm:text-2xl">
+                      <h3 className="flex items-baseline gap-3 text-xl font-bold leading-snug text-heading sm:text-2xl">
                         <span
                           aria-hidden="true"
-                          className="shrink-0 font-semibold tabular-nums text-teal/40"
+                          className="shrink-0 font-semibold tabular-nums text-accent-text/40"
                         >
                           {g + 1}.{i + 1}
                         </span>
@@ -271,7 +271,7 @@ export default function SideProjects() {
                         {project.stack.map((item) => (
                           <li
                             key={item}
-                            className="rounded-full border border-white/10 bg-navy-light px-3 py-1 text-sm text-white"
+                            className="rounded-full border border-line/10 bg-surface px-3 py-1 text-sm text-heading"
                           >
                             {item}
                           </li>
@@ -280,7 +280,7 @@ export default function SideProjects() {
                     );
                     const links = (
                       <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-semibold">
-                        <span className="text-sm font-normal text-slate-400">
+                        <span className="text-sm font-normal text-ink-muted">
                           {d.year}
                         </span>
                         {d.sites.map((url, j) => (
@@ -289,7 +289,7 @@ export default function SideProjects() {
                             href={url}
                             target="_blank"
                             rel="noreferrer"
-                            className="group text-teal hover:text-teal-light"
+                            className="group text-accent-text hover:text-accent-text-hover"
                           >
                             {project.linkLabels?.[j][lang] ?? t.website}{" "}
                             <Arrow />
@@ -300,7 +300,7 @@ export default function SideProjects() {
                             href={d.code}
                             target="_blank"
                             rel="noreferrer"
-                            className="group text-teal hover:text-teal-light"
+                            className="group text-accent-text hover:text-accent-text-hover"
                           >
                             {t.code} <Arrow />
                           </a>
@@ -310,7 +310,7 @@ export default function SideProjects() {
                     const dot = (
                       <span
                         aria-hidden="true"
-                        className="absolute -left-[calc(2rem+8px)] top-2.5 h-3.5 w-3.5 rounded-full border-2 border-teal bg-navy-lighter"
+                        className="absolute -left-[calc(2rem+8px)] top-2.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-band"
                       />
                     );
                     return (
@@ -321,7 +321,7 @@ export default function SideProjects() {
                           {title}
                           <span
                             aria-hidden="true"
-                            className="hidden min-w-8 flex-1 border-t border-dashed border-teal/30 md:block"
+                            className="hidden min-w-8 flex-1 border-t border-dashed border-accent/30 md:block"
                           />
                           <div className="shrink-0">{pills}</div>
                         </div>
@@ -338,7 +338,7 @@ export default function SideProjects() {
           </div>
         </section>
 
-        <ContactBox above="--color-navy-lighter" />
+        <ContactBox above="--color-band" />
       </main>
 
       <Footer />

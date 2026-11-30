@@ -174,17 +174,17 @@ export default function Stack() {
           {t.intro}
         </PageHero>
 
-        <section className="bg-navy-lighter">
+        <section className="bg-band">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             {/* main areas: text left, tools right */}
-            <div className="divide-y divide-white/10 border-y border-white/10">
+            <div className="divide-y divide-line/10 border-y border-line/10">
               {focus.map((area) => (
                 <div
                   key={area.title.en}
                   className="grid gap-6 py-10 md:grid-cols-[2fr_3fr] md:gap-12"
                 >
                   <div>
-                    <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                    <h2 className="text-2xl font-bold text-heading sm:text-3xl">
                       {area.title[lang]}
                     </h2>
                     <p className="mt-3 text-lg leading-relaxed">
@@ -198,7 +198,7 @@ export default function Stack() {
                       return (
                         <li
                           key={item}
-                          className="rounded-full border border-white/10 bg-navy-light px-4 py-2 text-white"
+                          className="rounded-full border border-line/10 bg-surface px-4 py-2 text-heading"
                         >
                           {item}
                         </li>
@@ -212,7 +212,7 @@ export default function Stack() {
             <div className="mt-16 grid gap-10 md:grid-cols-2">
               {more.map((group) => (
                 <div key={group.title.en}>
-                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
                     {group.title[lang]}
                   </h2>
                   <ul className="mt-4 space-y-2">
@@ -220,7 +220,7 @@ export default function Stack() {
                       const item =
                         typeof entry === "string" ? entry : entry[lang];
                       return (
-                        <li key={item} className="text-white">
+                        <li key={item} className="text-heading">
                           {item}
                         </li>
                       );
@@ -232,7 +232,7 @@ export default function Stack() {
           </div>
         </section>
 
-        <ContactBox above="--color-navy-lighter" />
+        <ContactBox above="--color-band" />
       </main>
 
       <Footer />

@@ -298,7 +298,7 @@ export default function ArchitekturReview() {
       <Section
         eyebrow={t.whenEyebrow}
         heading={t.whenHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureTable items={t.when} />
       </Section>
@@ -316,7 +316,7 @@ export default function ArchitekturReview() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

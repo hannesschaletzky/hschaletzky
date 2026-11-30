@@ -47,21 +47,21 @@ export default function ReferencesSection({
               href={reference.url}
               target="_blank"
               rel="noreferrer"
-              className="group rounded-2xl border border-white/10 p-6 transition hover:-translate-y-0.5 hover:border-teal/50"
+              className="group rounded-2xl border border-line/10 p-6 transition hover:-translate-y-0.5 hover:border-accent/50"
             >
               <div className="flex items-start justify-between gap-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
                   {reference.label[lang]}
                 </p>
-                <p className="shrink-0 rounded-full border border-white/10 px-3 py-0.5 text-sm font-semibold text-white">
+                <p className="shrink-0 rounded-full border border-line/10 px-3 py-0.5 text-sm font-semibold text-heading">
                   {reference.since ? (lang === "de" ? "seit " : "since ") : ""}
                   {reference.year}
                 </p>
               </div>
-              <h3 className="mt-3 text-xl font-bold text-white">
+              <h3 className="mt-3 text-xl font-bold text-heading">
                 {reference.name}
               </h3>
-              <p className="mt-4 font-semibold text-white group-hover:text-teal-light">
+              <p className="mt-4 font-semibold text-heading group-hover:text-accent-text-hover">
                 {reference.url.replace("https://", "").replace(/\/$/, "")}{" "}
                 <span
                   aria-hidden="true"

@@ -28,13 +28,13 @@ export default function ExampleStack() {
               width={1440}
               height={900}
               alt=""
-              className={`absolute w-[78%] rounded-xl border border-white/15 shadow-2xl shadow-black/40 ${place[i]}`}
+              className={`absolute w-[78%] rounded-xl border border-line/15 shadow-2xl shadow-black/40 ${place[i]}`}
             />
           </picture>
         ))}
       </div>
       {/* the sites are invented, so nobody takes them for real clients */}
-      <figcaption className="mt-4 text-center text-sm text-slate-400">
+      <figcaption className="mt-4 text-center text-sm text-ink-muted">
         {lang === "de" ? "Beispielprojekte" : "Sample projects"}
       </figcaption>
     </figure>

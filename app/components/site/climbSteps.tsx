@@ -22,7 +22,7 @@ const layouts = {
 
 export default function ClimbSteps({
   steps,
-  hillClass = "fill-navy-lighter",
+  hillClass = "fill-band",
 }: {
   steps: { title: string; text: string }[];
   hillClass?: string;
@@ -53,7 +53,7 @@ export default function ClimbSteps({
         <path
           d={`M${trail}`}
           fill="none"
-          className="stroke-teal/60"
+          className="stroke-accent/60"
           strokeWidth="2"
           strokeDasharray="6 6"
           vectorEffect="non-scaling-stroke"
@@ -68,19 +68,21 @@ export default function ClimbSteps({
             {i < n - 1 ? (
               <span
                 aria-hidden="true"
-                className="absolute -bottom-6 left-5 top-10 border-l-2 border-dashed border-teal/40 lg:hidden"
+                className="absolute -bottom-6 left-5 top-10 border-l-2 border-dashed border-accent/40 lg:hidden"
               />
             ) : null}
             <span
               aria-hidden="true"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-teal font-bold lg:mx-auto ${
-                i === n - 1 ? "bg-teal text-navy" : "bg-navy text-teal"
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent font-bold lg:mx-auto ${
+                i === n - 1
+                  ? "bg-accent text-on-accent"
+                  : "bg-page text-accent-text"
               }`}
             >
               {i + 1}
             </span>
             <div>
-              <h3 className="text-xl font-bold text-white lg:mt-4">
+              <h3 className="text-xl font-bold text-heading lg:mt-4">
                 {step.title}
               </h3>
               <p className="mt-1 leading-relaxed lg:mt-2">{step.text}</p>

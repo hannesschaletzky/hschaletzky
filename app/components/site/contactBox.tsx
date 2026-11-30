@@ -12,7 +12,7 @@ import { localize, useLang } from "~/i18n";
 export default function ContactBox({
   above,
 }: {
-  // the colour of the section above, e.g. "--color-navy-lighter": it then runs
+  // the colour of the section above, e.g. "--color-band": it then runs
   // on behind the gap and the upper half of the box, without a dark band
   above?: string;
 }) {
@@ -32,12 +32,12 @@ export default function ContactBox({
       {/* the colour changes exactly at the middle of the box */}
       <div
         style={{
-          background: `linear-gradient(to bottom, ${above ? `var(${above})` : "transparent"} 50%, var(--color-navy-light) 50%)`,
+          background: `linear-gradient(to bottom, ${above ? `var(${above})` : "transparent"} 50%, var(--color-surface) 50%)`,
         }}
         className="px-4 sm:px-6"
       >
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-8 py-10 sm:pr-12 border border-white/10 bg-navy-lighter md:pl-0">
-          <Peak className="pointer-events-none absolute -bottom-16 -right-10 h-60 w-auto text-navy/60" />
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-8 py-10 sm:pr-12 border border-line/10 bg-band md:pl-0">
+          <Peak className="pointer-events-none absolute -bottom-16 -right-10 h-60 w-auto text-page/60" />
           <div className="relative grid gap-10 md:grid-cols-[18.5rem_1fr] md:items-center md:gap-0">
             {onAbout ? (
               // on /about itself the photo alone: a link to the page you're on
@@ -48,7 +48,7 @@ export default function ContactBox({
                 height={960}
                 loading="lazy"
                 alt=""
-                className="h-32 w-32 justify-self-center rounded-full object-cover ring-4 ring-white/15"
+                className="h-32 w-32 justify-self-center rounded-full object-cover ring-4 ring-line/15"
               />
             ) : (
               // photo and text are one link, so both share the hover
@@ -62,9 +62,9 @@ export default function ContactBox({
                   height={960}
                   loading="lazy"
                   alt=""
-                  className="h-32 w-32 rounded-full object-cover ring-4 ring-white/15 transition group-hover:-translate-y-0.5 group-hover:ring-white/40"
+                  className="h-32 w-32 rounded-full object-cover ring-4 ring-line/15 transition group-hover:-translate-y-0.5 group-hover:ring-line/40"
                 />
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.15em] text-slate-300 transition group-hover:text-white">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.15em] text-ink transition group-hover:text-heading">
                   {de ? "Mehr über mich" : "More about me"}
                   <span
                     aria-hidden="true"
@@ -76,10 +76,10 @@ export default function ContactBox({
               </a>
             )}
             <div>
-              <h2 className="text-balance text-3xl font-bold leading-tight text-white">
+              <h2 className="text-balance text-3xl font-bold leading-tight text-heading">
                 {de ? "Lassen Sie uns sprechen." : "Let's talk."}
               </h2>
-              <p className="mt-3 max-w-xl text-lg text-slate-300">
+              <p className="mt-3 max-w-xl text-lg text-ink">
                 {de
                   ? "Sie sprechen immer direkt mit mir. Das Erstgespräch ist kostenlos."
                   : "You always talk to me directly. The intro call is free."}
@@ -90,7 +90,7 @@ export default function ContactBox({
                   href={links.cal}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-teal px-5 py-2.5 font-semibold text-navy transition hover:bg-teal-light"
+                  className="rounded-full bg-accent px-5 py-2.5 font-semibold text-on-accent transition hover:bg-accent-hover"
                 >
                   {de
                     ? "Kostenloses Erstgespräch buchen"
@@ -98,13 +98,13 @@ export default function ContactBox({
                 </a>
                 <a
                   href={links.mail}
-                  className="rounded-full border px-5 py-2.5 font-semibold transition border-white/20 text-white hover:border-white/50"
+                  className="rounded-full border px-5 py-2.5 font-semibold transition border-line/20 text-heading hover:border-line/50"
                 >
                   {mail}
                 </a>
                 <a
                   href={phone.href}
-                  className="rounded-full border px-5 py-2.5 font-semibold transition border-white/20 text-white hover:border-white/50"
+                  className="rounded-full border px-5 py-2.5 font-semibold transition border-line/20 text-heading hover:border-line/50"
                 >
                   {phone.label}
                 </a>

@@ -65,15 +65,15 @@ export default function Offers() {
             // screen readers still announce just the one link
             <article
               key={offer.href}
-              className="group relative flex flex-col rounded-2xl border border-white/10 bg-navy-light p-8 transition hover:-translate-y-0.5 hover:border-teal/50 has-[a:focus-visible]:border-teal"
+              className="group relative flex flex-col rounded-2xl border border-line/10 bg-surface p-8 transition hover:-translate-y-0.5 hover:border-accent/50 has-[a:focus-visible]:border-accent"
             >
-              <h3 className="text-2xl font-bold text-white group-hover:text-teal-light">
+              <h3 className="text-2xl font-bold text-heading group-hover:text-accent-text-hover">
                 {offer.title}
               </h3>
               <p className="mt-3 flex-1 leading-relaxed">{offer.text}</p>
               <a
                 href={localize(offer.href, lang)}
-                className="mt-6 font-semibold text-teal after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-hidden group-hover:text-teal-light"
+                className="mt-6 font-semibold text-accent-text after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-hidden group-hover:text-accent-text-hover"
               >
                 {lang === "de" ? "Mehr erfahren" : "Learn more"}
                 <span className="sr-only">: {offer.title}</span>{" "}

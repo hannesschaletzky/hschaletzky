@@ -115,24 +115,26 @@ export default function OfferTiles({
           href={localize(offer.href, lang)}
           className={`group relative flex flex-col rounded-2xl border p-6 transition ${
             offer.badge
-              ? "border-teal bg-teal/5 hover:-translate-y-0.5 hover:border-teal-light"
-              : "border-white/10 hover:-translate-y-0.5 hover:border-teal/50"
+              ? "border-accent bg-accent/5 hover:-translate-y-0.5 hover:border-accent-hover"
+              : "border-line/10 hover:-translate-y-0.5 hover:border-accent/50"
           }`}
         >
           {offer.badge && (
             // sits on the top border, so the titles of all tiles stay in line
-            <span className="absolute -top-3 left-6 rounded-full bg-teal px-3 py-1 text-xs font-bold text-navy">
+            <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-bold text-on-accent">
               {offer.badge}
             </span>
           )}
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="text-xl font-bold text-white group-hover:text-teal-light">
+            <h3 className="text-xl font-bold text-heading group-hover:text-accent-text-hover">
               {offer.title}
             </h3>
-            <p className="shrink-0 font-semibold text-teal">{offer.price}</p>
+            <p className="shrink-0 font-semibold text-accent-text">
+              {offer.price}
+            </p>
           </div>
           <p className="mt-3 leading-relaxed">{offer.text}</p>
-          <p className="mt-auto pt-6 font-semibold text-teal group-hover:text-teal-light">
+          <p className="mt-auto pt-6 font-semibold text-accent-text group-hover:text-accent-text-hover">
             {offer.link ??
               (lang === "de"
                 ? `${offer.title} ansehen`
@@ -175,7 +177,7 @@ export function RelatedLinks({
   return (
     <section className={className}>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
           {lang === "de"
             ? "Mehr rund um Ihre Website"
             : "More around your website"}
@@ -185,13 +187,13 @@ export function RelatedLinks({
             <li key={offer.href}>
               <a
                 href={localize(offer.href, lang)}
-                className="font-semibold text-white hover:text-teal-light"
+                className="font-semibold text-heading hover:text-accent-text-hover"
               >
                 {offer.title}{" "}
-                <span className="font-normal text-slate-400">
+                <span className="font-normal text-ink-muted">
                   {offer.price}
                 </span>{" "}
-                <span aria-hidden="true" className="text-teal">
+                <span aria-hidden="true" className="text-accent-text">
                   →
                 </span>
               </a>
@@ -200,7 +202,7 @@ export function RelatedLinks({
         </ul>
         <a
           href={`${localize("/websites", lang)}#angebote`}
-          className="mt-6 inline-block text-sm font-semibold text-teal hover:text-teal-light"
+          className="mt-6 inline-block text-sm font-semibold text-accent-text hover:text-accent-text-hover"
         >
           {lang === "de"
             ? "Alle Angebote im Überblick"

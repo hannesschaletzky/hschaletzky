@@ -87,7 +87,7 @@ export default function RatgeberArticle() {
                 window.history.back();
               }
             }}
-            className="group inline-flex items-center gap-2 text-lg font-semibold text-teal hover:text-teal-light"
+            className="group inline-flex items-center gap-2 text-lg font-semibold text-accent-text hover:text-accent-text-hover"
           >
             <span
               aria-hidden="true"
@@ -97,12 +97,12 @@ export default function RatgeberArticle() {
             </span>
             Zurück zum Ratgeber
           </a>
-          <p className="mt-10 text-sm text-slate-400">
+          <p className="mt-10 text-sm text-ink-muted">
             {formatDate(article.date)} ·{" "}
             {situationOf(article.topic)?.name ?? article.topic} ·{" "}
             {article.minutes} Min. Lesezeit
           </p>
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-5xl sm:leading-tight">
+          <h1 className="mt-4 text-3xl font-bold leading-tight text-heading sm:text-5xl sm:leading-tight">
             {article.title} {article.highlight}
           </h1>
 
@@ -117,16 +117,16 @@ export default function RatgeberArticle() {
           {/* every article leads to the matching offer */}
           <a
             href={article.offer.href}
-            className="group mt-16 flex flex-col rounded-2xl border border-teal/40 p-6 transition hover:-translate-y-0.5 hover:border-teal sm:p-8"
+            className="group mt-16 flex flex-col rounded-2xl border border-accent/40 p-6 transition hover:-translate-y-0.5 hover:border-accent sm:p-8"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
               Passt zu diesem Thema
             </p>
-            <h2 className="mt-3 text-2xl font-bold text-white group-hover:text-teal-light">
+            <h2 className="mt-3 text-2xl font-bold text-heading group-hover:text-accent-text-hover">
               {article.offer.title}
             </h2>
             <p className="mt-3 leading-relaxed">{article.offer.text}</p>
-            <p className="mt-6 font-semibold text-teal group-hover:text-teal-light">
+            <p className="mt-6 font-semibold text-accent-text group-hover:text-accent-text-hover">
               {article.offer.title} ansehen{" "}
               <span
                 aria-hidden="true"

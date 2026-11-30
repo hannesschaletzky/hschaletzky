@@ -17,10 +17,10 @@ export default function LegalPage({
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
         {/* hyphens: "Datenschutzerklärung" is wider than a small phone */}
-        <h1 className="hyphens-auto break-words text-4xl font-light text-white sm:text-5xl">
+        <h1 className="hyphens-auto break-words text-4xl font-light text-heading sm:text-5xl">
           {title}
         </h1>
-        <p className="mt-3 text-sm text-slate-400">Stand: {updated}</p>
+        <p className="mt-3 text-sm text-ink-muted">Stand: {updated}</p>
         <div className="mt-12 space-y-10 leading-relaxed">{children}</div>
       </main>
       <Footer />
@@ -37,7 +37,7 @@ export function LegalSection({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold text-white">{title}</h2>
+      <h2 className="text-xl font-semibold text-heading">{title}</h2>
       {children}
     </section>
   );
@@ -55,7 +55,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="text-teal underline underline-offset-4 hover:text-teal-light"
+      className="text-accent-text underline underline-offset-4 hover:text-accent-text-hover"
     >
       {children}
     </a>

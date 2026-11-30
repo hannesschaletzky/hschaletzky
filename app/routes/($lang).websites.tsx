@@ -121,7 +121,7 @@ export default function Websites() {
           media={<ExampleStack />}
         />
 
-        <Testimonials group="websites" className="bg-navy-lighter" centered />
+        <Testimonials group="websites" className="bg-band" centered />
 
         {/* offers: equal tiles, each one links to its own page */}
         <section id="angebote" className="scroll-mt-20">
@@ -131,31 +131,29 @@ export default function Websites() {
             </SectionHeading>
             <OfferTiles />
             {/* no tile for emergencies: in a crisis people call, they don't compare */}
-            <p className="mt-6 border-l-2 border-teal py-1 pl-4 leading-relaxed">
-              <span className="font-semibold text-white">
+            <p className="mt-6 border-l-2 border-accent py-1 pl-4 leading-relaxed">
+              <span className="font-semibold text-heading">
                 {t.emergency.label}
               </span>{" "}
               {t.emergency.text}{" "}
               <a
                 href={phone.href}
-                className="whitespace-nowrap font-semibold text-teal hover:text-teal-light"
+                className="whitespace-nowrap font-semibold text-accent-text hover:text-accent-text-hover"
               >
                 {phone.label}
               </a>
             </p>
             {/* final prices incl. VAT, required when consumers may order (PAngV) */}
-            <p className="mt-6 text-sm text-slate-400">{t.vat}</p>
+            <p className="mt-6 text-sm text-ink-muted">{t.vat}</p>
           </div>
         </section>
 
         {/* the guide belongs to the website offers, so it lives here instead of the header */}
         {/* the lighter colour, not the footer's: the colour changes in the
             middle of the contact box */}
-        <GuideSection articles={articles} className="bg-navy-lighter" />
+        <GuideSection articles={articles} className="bg-band" />
 
-        <ContactBox
-          above={articles.length > 0 ? "--color-navy-lighter" : undefined}
-        />
+        <ContactBox above={articles.length > 0 ? "--color-band" : undefined} />
       </main>
 
       <Footer />

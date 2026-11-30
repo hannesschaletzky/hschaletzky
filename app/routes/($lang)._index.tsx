@@ -72,12 +72,12 @@ export default function Index() {
               width={960}
               height={960}
               alt="Hannes Schaletzky"
-              className="mx-auto mb-10 h-28 w-28 rounded-full object-cover ring-2 ring-teal/50 ring-offset-4 ring-offset-navy sm:h-36 sm:w-36"
+              className="mx-auto mb-10 h-28 w-28 rounded-full object-cover ring-2 ring-accent/50 ring-offset-4 ring-offset-page sm:h-36 sm:w-36"
             />
-            <h1 className="text-4xl font-light leading-tight text-white sm:text-6xl sm:leading-none">
+            <h1 className="text-4xl font-light leading-tight text-heading sm:text-6xl sm:leading-none">
               {t.heading}
               {/* own line, balanced: no single word alone at the end */}
-              <span className="block text-balance font-semibold text-teal">
+              <span className="block text-balance font-semibold text-accent-text">
                 {t.highlight}
               </span>
             </h1>
@@ -88,7 +88,7 @@ export default function Index() {
               </a>
               <a
                 href="#offers"
-                className="rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition hover:border-teal hover:text-teal-light"
+                className="rounded-full border border-line/20 px-6 py-3 font-semibold text-heading transition hover:border-accent hover:text-accent-text-hover"
               >
                 {t.offers}
               </a>
@@ -96,7 +96,7 @@ export default function Index() {
           </div>
         </section>
 
-        <Testimonials className="bg-navy-lighter" centered />
+        <Testimonials className="bg-band" centered />
         <Offers />
 
         <ContactBox />

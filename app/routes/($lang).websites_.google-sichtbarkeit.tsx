@@ -313,10 +313,10 @@ export default function GoogleSichtbarkeit() {
       <Section
         eyebrow={t.includedEyebrow}
         heading={t.includedHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureStrokes items={t.included} />
-        <p className="mt-8 text-sm text-slate-400">{t.includedNote}</p>
+        <p className="mt-8 text-sm text-ink-muted">{t.includedNote}</p>
       </Section>
 
       {/* a client voice about being found on Google */}
@@ -325,7 +325,7 @@ export default function GoogleSichtbarkeit() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

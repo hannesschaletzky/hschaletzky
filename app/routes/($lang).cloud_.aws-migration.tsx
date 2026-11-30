@@ -287,7 +287,7 @@ export default function AwsMigration() {
       <Section
         eyebrow={t.fromEyebrow}
         heading={t.fromHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureHeadlines items={t.from} />
       </Section>
@@ -302,14 +302,14 @@ export default function AwsMigration() {
       </Section>
 
       {/* proof: the Vercel to AWS move */}
-      <ProjectsSection ids={["vorsorge"]} className="bg-navy-lighter" />
+      <ProjectsSection ids={["vorsorge"]} className="bg-band" />
       <Testimonials only="Dr. Katharina Eller" />
 
       {/* process */}
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

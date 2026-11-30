@@ -38,7 +38,7 @@ export default function PhotoLightbox({
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
-        className="m-auto max-h-[90vh] max-w-[min(90vw,64rem)] overflow-visible bg-transparent p-0 backdrop:bg-navy/85 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[90vh] max-w-[min(90vw,64rem)] overflow-visible bg-transparent p-0 backdrop:bg-page/85 backdrop:backdrop-blur-sm"
       >
         <img
           src={photo.src}
@@ -51,7 +51,7 @@ export default function PhotoLightbox({
           type="button"
           onClick={() => dialog.current?.close()}
           aria-label={closeLabel}
-          className="absolute -right-3 -top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl text-navy shadow-lg hover:bg-teal-light"
+          className="absolute -right-3 -top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl text-navy shadow-lg hover:bg-accent-hover"
         >
           ×
         </button>

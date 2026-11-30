@@ -243,7 +243,7 @@ export default function WebsiteSprechstunde() {
       <Section
         eyebrow={t.topicsEyebrow}
         heading={t.topicsHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureNumbers items={t.topics} />
       </Section>
@@ -251,7 +251,7 @@ export default function WebsiteSprechstunde() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

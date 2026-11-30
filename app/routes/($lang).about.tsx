@@ -200,7 +200,7 @@ const licenses = [
         en: "Hannes Schaletzky on the slopes",
       },
     },
-    icon: <Peak className="h-6 w-auto text-navy" />,
+    icon: <Peak className="h-6 w-auto text-on-accent" />,
   },
   {
     title: { de: "Beachvolleyball-Trainer", en: "Beach volleyball coach" },
@@ -218,7 +218,7 @@ const licenses = [
     icon: (
       <svg
         viewBox="0 0 24 24"
-        className="h-7 w-7 text-navy"
+        className="h-7 w-7 text-on-accent"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"
@@ -312,7 +312,7 @@ function AboutIntro({ lang }: { lang: Lang }) {
       >
         {t.hero.text}
       </PageHero>
-      <section className="bg-navy-lighter">
+      <section className="bg-band">
         <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-[16rem_1fr] lg:grid-cols-[20rem_1fr]">
           {/* from the same shoot as the home page portrait, but a different picture */}
           <img
@@ -327,15 +327,15 @@ function AboutIntro({ lang }: { lang: Lang }) {
               {t.headings.glance}
             </SectionHeading>
             {/* same rows as the lists further down */}
-            <dl className="border-t border-white/10">
+            <dl className="border-t border-line/10">
               {facts[lang].map((fact) => (
                 <div
                   key={fact.label}
                   // narrower label column on tablets, so the values keep their margin
-                  className="grid gap-1 border-b border-white/10 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-6 md:grid-cols-[8.5rem_1fr] lg:grid-cols-[11rem_1fr]"
+                  className="grid gap-1 border-b border-line/10 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-6 md:grid-cols-[8.5rem_1fr] lg:grid-cols-[11rem_1fr]"
                 >
-                  <dt className="text-slate-400">{fact.label}</dt>
-                  <dd className="text-lg font-semibold text-white">
+                  <dt className="text-ink-muted">{fact.label}</dt>
+                  <dd className="text-lg font-semibold text-heading">
                     {/* several entries (stations) one below the other */}
                     {Array.isArray(fact.value)
                       ? fact.value.map((entry) => (
@@ -347,7 +347,7 @@ function AboutIntro({ lang }: { lang: Lang }) {
                     {"link" in fact && fact.link && (
                       <a
                         href={fact.link.href}
-                        className="group mt-1 block text-base font-normal text-teal hover:text-teal-light"
+                        className="group mt-1 block text-base font-normal text-accent-text hover:text-accent-text-hover"
                       >
                         {fact.link.label}{" "}
                         <span
@@ -390,9 +390,9 @@ export default function About() {
               {values.map((value) => (
                 <li
                   key={value.title.en}
-                  className="rounded-2xl border border-white/10 p-6"
+                  className="rounded-2xl border border-line/10 p-6"
                 >
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-xl font-bold text-heading">
                     {value.title[lang]}
                   </h3>
                   <p className="mt-3 leading-relaxed">{value.text[lang]}</p>
@@ -408,7 +408,7 @@ export default function About() {
               {beliefs[lang].map((belief) => (
                 <li
                   key={belief}
-                  className="border-l-2 border-teal pl-5 text-lg font-semibold leading-snug text-white"
+                  className="border-l-2 border-accent pl-5 text-lg font-semibold leading-snug text-heading"
                 >
                   {belief}
                 </li>
@@ -418,7 +418,7 @@ export default function About() {
         </section>
 
         {/* licenses as certificates */}
-        <section className="bg-navy-light">
+        <section className="bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <SectionHeading eyebrow={t.clock}>
               {t.headings.clock}
@@ -464,7 +464,7 @@ export default function About() {
                         </p>
                         <div
                           aria-hidden="true"
-                          className="mx-auto mt-4 h-0.5 w-12 rounded-full bg-teal"
+                          className="mx-auto mt-4 h-0.5 w-12 rounded-full bg-accent"
                         />
                         <ul className="mt-4 space-y-1 text-sm font-semibold uppercase tracking-[0.12em] text-navy/70 sm:tracking-[0.2em]">
                           {license.details.map((detail) => (
@@ -473,7 +473,7 @@ export default function About() {
                         </ul>
                       </div>
                       {/* seal */}
-                      <span className="absolute -bottom-5 right-6 flex h-16 w-16 items-center justify-center rounded-full bg-teal shadow-lg ring-4 ring-paper">
+                      <span className="absolute -bottom-5 right-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent shadow-lg ring-4 ring-paper">
                         {license.icon}
                       </span>
                     </div>
@@ -482,14 +482,14 @@ export default function About() {
               ))}
             </div>
             <p className="mt-16 text-lg leading-relaxed">
-              <span className="text-slate-400">{t.besides}</span>
+              <span className="text-ink-muted">{t.besides}</span>
               {interests[lang].map((interest, i, all) => (
                 <span key={interest}>
-                  <span className="whitespace-nowrap text-white">
+                  <span className="whitespace-nowrap text-heading">
                     {interest}
                   </span>
                   {i < all.length - 1 ? (
-                    <span className="mx-2 text-teal">·</span>
+                    <span className="mx-2 text-accent-text">·</span>
                   ) : null}{" "}
                 </span>
               ))}
@@ -503,25 +503,25 @@ export default function About() {
             <SectionHeading eyebrow={t.social}>
               {t.headings.social}
             </SectionHeading>
-            <ul className="border-t border-white/10">
+            <ul className="border-t border-line/10">
               {social.map((item) => (
-                <li key={item.href} className="border-b border-white/10">
+                <li key={item.href} className="border-b border-line/10">
                   <ExternalLink
                     href={item.href}
                     className="group flex items-center justify-between gap-6 py-6"
                   >
                     <span>
-                      <span className="block text-xl font-bold text-white group-hover:text-teal-light sm:text-2xl">
+                      <span className="block text-xl font-bold text-heading group-hover:text-accent-text-hover sm:text-2xl">
                         {item.org[lang]}
                       </span>
-                      <span className="mt-1 block text-slate-400">
+                      <span className="mt-1 block text-ink-muted">
                         {item.role[lang]}
                         {item.years ? ` · ${item.years}` : null}
                       </span>
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-teal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="text-accent-text transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     >
                       ↗
                     </span>

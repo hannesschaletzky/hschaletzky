@@ -1035,7 +1035,7 @@ function DiagramSvg({ diagram, lang }: { diagram: Diagram; lang: Lang }) {
 export default function ArchitectureLink({
   diagram,
   label,
-  className = "text-left font-semibold text-teal hover:text-teal-light",
+  className = "text-left font-semibold text-accent-text hover:text-accent-text-hover",
 }: {
   diagram: Diagram;
   label: string;
@@ -1061,12 +1061,12 @@ export default function ArchitectureLink({
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current.close();
         }}
-        className="m-auto w-[min(72rem,calc(100vw-2rem))] max-w-none rounded-3xl border border-white/10 bg-navy p-0 text-slate-300 backdrop:bg-black/70"
+        className="m-auto w-[min(72rem,calc(100vw-2rem))] max-w-none rounded-3xl border border-line/10 bg-page p-0 text-ink backdrop:bg-black/70"
       >
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-6">
             <div>
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-bold text-heading">
                 {diagram.title[lang]}
               </h3>
               <p className="mt-2 max-w-3xl leading-relaxed">
@@ -1077,13 +1077,13 @@ export default function ArchitectureLink({
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label={lang === "de" ? "Schließen" : "Close"}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-xl leading-none text-white transition hover:border-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line/20 text-xl leading-none text-heading transition hover:border-white"
             >
               ×
             </button>
           </div>
           {/* wide diagram: on phones it scrolls sideways */}
-          <p className="mt-4 text-sm text-teal md:hidden">
+          <p className="mt-4 text-sm text-accent-text md:hidden">
             {lang === "de"
               ? "Zum Ansehen seitlich wischen →"
               : "Swipe sideways to see it all →"}
@@ -1091,7 +1091,7 @@ export default function ArchitectureLink({
           <div className="mt-6 overflow-x-auto">
             <DiagramSvg diagram={diagram} lang={lang} />
           </div>
-          <p className="mt-4 text-sm text-slate-400">
+          <p className="mt-4 text-sm text-ink-muted">
             {lang === "de"
               ? "Vereinfacht und anonymisiert, ohne Kundendaten."
               : "Simplified and anonymised, without customer data."}

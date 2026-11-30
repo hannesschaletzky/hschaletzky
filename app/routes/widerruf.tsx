@@ -81,7 +81,7 @@ export default function Widerruf() {
           Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses
           Formular aus und senden Sie es zurück.
         </p>
-        <div className="space-y-3 rounded-xl border border-white/10 px-5 py-4">
+        <div className="space-y-3 rounded-xl border border-line/10 px-5 py-4">
           <p>
             An Hannes Schaletzky, Fasanenstraße 38, 10719 Berlin, E-Mail: {mail}
           </p>
@@ -96,7 +96,7 @@ export default function Widerruf() {
             Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):
           </p>
           <p>Datum:</p>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-ink-muted">
             (*) Unzutreffendes streichen.
           </p>
         </div>

@@ -15,8 +15,8 @@ export default function FeatureStrokes({
     >
       {items.map((item) => (
         <li key={item.title}>
-          <span className="block h-1 w-10 rounded-full bg-teal" />
-          <h3 className="mt-5 text-xl font-bold text-white">{item.title}</h3>
+          <span className="block h-1 w-10 rounded-full bg-accent" />
+          <h3 className="mt-5 text-xl font-bold text-heading">{item.title}</h3>
           <p className="mt-2 leading-relaxed">{item.text}</p>
         </li>
       ))}

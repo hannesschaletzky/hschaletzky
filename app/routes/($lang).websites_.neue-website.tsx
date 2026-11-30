@@ -345,7 +345,7 @@ export default function WebsiteErstellen() {
         group="websites"
         only="Lucas Thiel"
         short
-        className="bg-navy-lighter"
+        className="bg-band"
         centered
       />
 
@@ -358,7 +358,7 @@ export default function WebsiteErstellen() {
               href={`https://${example.slug}.hschaletzky.com/`}
               target="_blank"
               rel="noreferrer"
-              className="group overflow-hidden rounded-2xl border border-white/10 transition hover:-translate-y-0.5 hover:border-teal/50"
+              className="group overflow-hidden rounded-2xl border border-line/10 transition hover:-translate-y-0.5 hover:border-accent/50"
             >
               <img
                 src={`/beispiele/${example.slug}.jpg`}
@@ -369,8 +369,8 @@ export default function WebsiteErstellen() {
                 className="aspect-[16/10] w-full object-cover object-top"
               />
               <div className="p-5">
-                <h3 className="font-bold text-white">{example.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-teal group-hover:text-teal-light">
+                <h3 className="font-bold text-heading">{example.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-accent-text group-hover:text-accent-text-hover">
                   {/* on narrow cards it breaks before the domain, never at the
                       hyphen, and the arrow stays with the last part */}
                   {example.slug.replaceAll("-", "\u2011")}
@@ -389,7 +389,7 @@ export default function WebsiteErstellen() {
             </a>
           ))}
         </div>
-        <p className="mt-6 max-w-3xl text-sm text-slate-400">
+        <p className="mt-6 max-w-3xl text-sm text-ink-muted">
           {t.examplesNote}
         </p>
       </Section>
@@ -398,7 +398,7 @@ export default function WebsiteErstellen() {
       <Section
         eyebrow={t.includedEyebrow}
         heading={t.includedHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureHeadlines items={t.included} />
       </Section>
@@ -407,7 +407,7 @@ export default function WebsiteErstellen() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

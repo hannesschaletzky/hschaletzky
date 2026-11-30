@@ -52,7 +52,7 @@ function Features({
 }) {
   return (
     <>
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
         {label}
       </p>
       <ul className="mt-4 space-y-3">
@@ -61,7 +61,7 @@ function Features({
             key={feature}
             className="flex gap-3 text-pretty text-left leading-relaxed"
           >
-            <span aria-hidden="true" className="w-3 shrink-0 text-teal">
+            <span aria-hidden="true" className="w-3 shrink-0 text-accent-text">
               ✓
             </span>
             {feature}
@@ -70,11 +70,11 @@ function Features({
         {extras.map((feature) => (
           <li
             key={feature}
-            className="flex gap-3 text-left leading-relaxed text-white"
+            className="flex gap-3 text-left leading-relaxed text-heading"
           >
             <span
               aria-hidden="true"
-              className="w-3 shrink-0 font-bold text-teal"
+              className="w-3 shrink-0 font-bold text-accent-text"
             >
               +
             </span>
@@ -116,21 +116,21 @@ export default function PricingSection({
           packages.map((pkg) => (
             <div
               key={pkg.name}
-              className="grid gap-8 rounded-2xl border border-white/10 bg-navy-light p-6 sm:p-8 md:grid-cols-[2fr_3fr] md:gap-12"
+              className="grid gap-8 rounded-2xl border border-line/10 bg-surface p-6 sm:p-8 md:grid-cols-[2fr_3fr] md:gap-12"
             >
               <div className="flex flex-col items-start">
-                <h3 className="text-xl font-bold text-white">{pkg.name}</h3>
+                <h3 className="text-xl font-bold text-heading">{pkg.name}</h3>
                 {pkg.description && (
-                  <p className="mt-2 leading-relaxed text-slate-400">
+                  <p className="mt-2 leading-relaxed text-ink-muted">
                     {pkg.description}
                   </p>
                 )}
                 {pkg.price && (
                   <>
-                    <p className="mt-4 text-5xl font-bold text-white">
+                    <p className="mt-4 text-5xl font-bold text-heading">
                       {pkg.price}
                     </p>
-                    <p className="mt-2 text-sm text-slate-400">
+                    <p className="mt-2 text-sm text-ink-muted">
                       {pkg.priceNote}
                     </p>
                   </>
@@ -159,31 +159,31 @@ export default function PricingSection({
             {packages.map((pkg) => (
               <div
                 key={pkg.name}
-                className={`rounded-2xl border border-white/10 bg-navy-light p-6 text-center sm:p-8 ${
+                className={`rounded-2xl border border-line/10 bg-surface p-6 text-center sm:p-8 ${
                   three ? "md:px-4 lg:px-8" : ""
                 } md:row-span-4 md:grid md:grid-rows-subgrid`}
               >
                 <div>
-                  <h3 className="text-xl font-bold text-white">{pkg.name}</h3>
+                  <h3 className="text-xl font-bold text-heading">{pkg.name}</h3>
                   {pkg.description && (
-                    <p className="mx-auto mt-2 max-w-xs leading-relaxed text-slate-400">
+                    <p className="mx-auto mt-2 max-w-xs leading-relaxed text-ink-muted">
                       {pkg.description}
                     </p>
                   )}
                 </div>
                 <div className="mt-6">
                   <p
-                    className={`text-5xl font-bold text-white ${three ? "md:text-4xl lg:text-5xl" : ""}`}
+                    className={`text-5xl font-bold text-heading ${three ? "md:text-4xl lg:text-5xl" : ""}`}
                   >
                     {pkg.price}
                   </p>
-                  <p className="mt-2 text-sm text-slate-400">{pkg.priceNote}</p>
+                  <p className="mt-2 text-sm text-ink-muted">{pkg.priceNote}</p>
                 </div>
                 <div className="mt-8">
                   <Cta cta={pkg.cta} />
                 </div>
                 {/* the list stays left-aligned for reading, as a centred block */}
-                <div className="mx-auto mt-10 w-full max-w-xs border-t border-white/10 pt-8">
+                <div className="mx-auto mt-10 w-full max-w-xs border-t border-line/10 pt-8">
                   <Features
                     label={featuresLabel}
                     items={pkg.features}
@@ -196,7 +196,7 @@ export default function PricingSection({
         )}
         {notes && (
           <div
-            className={`mt-6 space-y-1 text-sm text-slate-400 ${single ? "" : "text-center"}`}
+            className={`mt-6 space-y-1 text-sm text-ink-muted ${single ? "" : "text-center"}`}
           >
             {notes.map((note) => (
               <p key={note}>{note}</p>

@@ -137,7 +137,7 @@ export default function OfferPage({
           <FaqSection
             heading={faq.heading}
             faqs={faq.faqs}
-            className={websites ? "bg-navy-light" : "bg-navy-lighter"}
+            className={websites ? "bg-surface" : "bg-band"}
           />
 
           <GuideSection articles={articles} />
@@ -149,15 +149,13 @@ export default function OfferPage({
               hidden={relatedHidden}
               // after the guide (dark) the lighter colour: then the colour
               // changes in the middle of the contact box, like on every page
-              className={articles.length > 0 ? "bg-navy-lighter" : undefined}
+              className={articles.length > 0 ? "bg-band" : undefined}
             />
           )}
 
           <ContactBox
             above={
-              !websites || articles.length > 0
-                ? "--color-navy-lighter"
-                : undefined
+              !websites || articles.length > 0 ? "--color-band" : undefined
             }
           />
         </main>

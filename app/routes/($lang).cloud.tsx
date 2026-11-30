@@ -324,7 +324,7 @@ export default function Cloud() {
           />
 
           {/* proof first: companies want to know who has trusted me before */}
-          <Testimonials className="bg-navy-lighter" centered />
+          <Testimonials className="bg-band" centered />
 
           {/* services: like the stack page, area left, what it covers right;
             entries with a page of their own link there; the subpages jump back here */}
@@ -333,31 +333,31 @@ export default function Cloud() {
               <SectionHeading eyebrow={t.servicesEyebrow}>
                 {t.servicesHeading}
               </SectionHeading>
-              <div className="divide-y divide-white/10 border-y border-white/10">
+              <div className="divide-y divide-line/10 border-y border-line/10">
                 {t.services.map((area) => (
                   <div
                     key={area.title}
                     className="grid gap-6 py-10 md:grid-cols-[1fr_2fr] md:gap-12"
                   >
-                    <h3 className="text-2xl font-bold text-white sm:text-3xl">
+                    <h3 className="text-2xl font-bold text-heading sm:text-3xl">
                       {area.title}
                     </h3>
                     <ul className="grid content-start gap-6">
                       {area.items.map((item) => {
                         const body = (
                           <>
-                            <p className="text-lg font-semibold text-white group-hover:text-teal-light">
+                            <p className="text-lg font-semibold text-heading group-hover:text-accent-text-hover">
                               {item.title}{" "}
                               {item.href && (
                                 <span
                                   aria-hidden="true"
-                                  className="inline-block text-teal transition-transform group-hover:translate-x-1"
+                                  className="inline-block text-accent-text transition-transform group-hover:translate-x-1"
                                 >
                                   →
                                 </span>
                               )}
                             </p>
-                            <p className="mt-1 text-slate-400">{item.text}</p>
+                            <p className="mt-1 text-ink-muted">{item.text}</p>
                           </>
                         );
                         // the line is teal only where a page with more follows
@@ -366,12 +366,12 @@ export default function Cloud() {
                             {item.href ? (
                               <a
                                 href={localize(item.href, lang)}
-                                className="group block border-l-2 border-teal pl-5"
+                                className="group block border-l-2 border-accent pl-5"
                               >
                                 {body}
                               </a>
                             ) : (
-                              <div className="border-l-2 border-white/15 pl-5">
+                              <div className="border-l-2 border-line/15 pl-5">
                                 {body}
                               </div>
                             )}
@@ -386,7 +386,7 @@ export default function Cloud() {
           </section>
 
           {/* ways of working together: what is billed how; no amounts, prices follow the intro call */}
-          <section className="bg-navy-lighter">
+          <section className="bg-band">
             <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
               <SectionHeading eyebrow={t.waysEyebrow}>
                 {t.waysHeading}
@@ -395,15 +395,15 @@ export default function Cloud() {
                 {t.ways.map((way) => (
                   <article
                     key={way.title}
-                    className="flex flex-col rounded-2xl border border-white/10 bg-navy-light p-8"
+                    className="flex flex-col rounded-2xl border border-line/10 bg-surface p-8"
                   >
-                    <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+                    <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
                       {way.title}
                     </h3>
                     <p className="mt-4 flex-1 leading-relaxed">{way.text}</p>
-                    <div className="mt-8 border-t border-white/10 pt-5">
+                    <div className="mt-8 border-t border-line/10 pt-5">
                       {/* smaller on tablets: three narrow cards side by side */}
-                      <p className="text-3xl font-bold text-white md:text-2xl lg:text-3xl">
+                      <p className="text-3xl font-bold text-heading md:text-2xl lg:text-3xl">
                         {way.billing}
                       </p>
                       {/* two lines high on every card, so price lines align */}
@@ -435,7 +435,7 @@ export default function Cloud() {
                       key={entry.label.en}
                       diagram={entry.diagram}
                       label={entry.label[lang]}
-                      className="rounded-full border border-teal/40 px-3 py-1 text-sm font-semibold text-teal hover:-translate-y-0.5 hover:border-teal hover:text-teal-light"
+                      className="rounded-full border border-accent/40 px-3 py-1 text-sm font-semibold text-accent-text hover:-translate-y-0.5 hover:border-accent hover:text-accent-text-hover"
                     />
                   ))
                 }
@@ -444,7 +444,7 @@ export default function Cloud() {
           </section>
 
           {/* own background, so it doesn't run into the project cards */}
-          <StackSection className="bg-navy-lighter" />
+          <StackSection className="bg-band" />
           <FaqSection heading={t.faqHeading} faqs={t.faqs} />
           <ContactBox />
         </main>

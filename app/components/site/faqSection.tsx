@@ -15,15 +15,15 @@ export default function FaqSection({
       {/* same left edge as the other sections, the list stays narrow to read */}
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading eyebrow="FAQ">{heading}</SectionHeading>
-        <div className="max-w-3xl divide-y divide-white/10 border-y border-white/10">
+        <div className="max-w-3xl divide-y divide-line/10 border-y border-line/10">
           {/* native details/summary: collapsible without JavaScript */}
           {faqs.map((faq) => (
             <details key={faq.question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-heading [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-2xl font-normal leading-none text-teal transition-transform group-open:rotate-45"
+                  className="shrink-0 text-2xl font-normal leading-none text-accent-text transition-transform group-open:rotate-45"
                 >
                   +
                 </span>

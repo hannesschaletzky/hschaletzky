@@ -95,17 +95,17 @@ export default function Contact() {
             in touch right away, without scrolling */}
         <section>
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
-            <h1 className="text-4xl font-light leading-tight text-white sm:text-5xl sm:leading-[1.15]">
+            <h1 className="text-4xl font-light leading-tight text-heading sm:text-5xl sm:leading-[1.15]">
               {t.title1}
               {/* own line, balanced: no single word alone at the end */}
-              <span className="block text-balance font-semibold text-teal">
+              <span className="block text-balance font-semibold text-accent-text">
                 {t.highlight}
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-lg">{t.intro}</p>
             {/* coming from an offer page: show that the topic travelled along */}
             {links.topic && (
-              <p className="mt-6 inline-block rounded-full border border-teal/40 px-4 py-1.5 text-sm font-semibold text-teal">
+              <p className="mt-6 inline-block rounded-full border border-accent/40 px-4 py-1.5 text-sm font-semibold text-accent-text">
                 {lang === "de" ? "Ihre Anfrage" : "Your request"}:{" "}
                 {links.topic.label}
               </p>
@@ -123,15 +123,15 @@ export default function Contact() {
                     // the free call is the way I prefer, so its card stands out
                     className={`group rounded-2xl border p-6 transition hover:-translate-y-0.5 ${
                       external
-                        ? "border-teal bg-teal/5 hover:border-teal-light"
-                        : "border-white/10 hover:border-teal/50"
+                        ? "border-accent bg-accent/5 hover:border-accent-hover"
+                        : "border-line/10 hover:border-accent/50"
                     }`}
                   >
-                    <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
                       {channel.title}
                     </h2>
                     <p className="mt-2">{channel.text}</p>
-                    <p className="mt-4 break-words text-lg font-semibold text-white group-hover:text-teal-light">
+                    <p className="mt-4 break-words text-lg font-semibold text-heading group-hover:text-accent-text-hover">
                       {channel.label}{" "}
                       <span
                         aria-hidden="true"

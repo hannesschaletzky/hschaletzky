@@ -33,7 +33,7 @@ export default function StackSection({ className }: { className?: string }) {
           {tools.map((tool) => (
             <li
               key={tool}
-              className="rounded-full border border-white/10 bg-navy-light px-4 py-2 text-white"
+              className="rounded-full border border-line/10 bg-surface px-4 py-2 text-heading"
             >
               {tool}
             </li>

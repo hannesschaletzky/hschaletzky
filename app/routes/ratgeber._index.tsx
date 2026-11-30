@@ -39,7 +39,7 @@ export const meta: MetaFunction = () =>
 
 function Badge({ children }: { children: string }) {
   return (
-    <span className="ml-2 whitespace-nowrap rounded-full bg-teal/15 px-2 py-0.5 align-middle text-xs font-semibold text-teal">
+    <span className="ml-2 whitespace-nowrap rounded-full bg-accent/15 px-2 py-0.5 align-middle text-xs font-semibold text-accent-text">
       {children}
     </span>
   );
@@ -70,10 +70,10 @@ export default function Ratgeber() {
 
       <main>
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
             Ratgeber
           </p>
-          <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight text-white sm:text-4xl">
+          <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight text-heading sm:text-4xl">
             Websites verständlich erklärt.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed">
@@ -96,8 +96,8 @@ export default function Ratgeber() {
                 onClick={() => setFilter(s.key)}
                 className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
                   filter === s.key
-                    ? "border-teal bg-teal text-navy"
-                    : "border-white/15 text-white hover:border-teal/60"
+                    ? "border-accent bg-accent text-on-accent"
+                    : "border-line/15 text-heading hover:border-accent/60"
                 }`}
               >
                 {s.name}
@@ -105,37 +105,37 @@ export default function Ratgeber() {
             ))}
           </div>
 
-          <ul className="mt-8 border-t border-white/10">
+          <ul className="mt-8 border-t border-line/10">
             {shown.map((item) => (
-              <li key={item.slug} className="border-b border-white/10">
+              <li key={item.slug} className="border-b border-line/10">
                 <a
                   href={`/ratgeber/${item.slug}`}
                   className="group grid gap-2 py-6 md:grid-cols-[10rem_1fr_auto] md:gap-8"
                 >
                   <span className="md:pt-1">
                     {situationOf(item.topic) && (
-                      <span className="inline-block whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-3 py-0.5 text-xs font-semibold text-slate-300">
+                      <span className="inline-block whitespace-nowrap rounded-full border border-line/10 bg-line/5 px-3 py-0.5 text-xs font-semibold text-ink">
                         {situationOf(item.topic)!.name}
                       </span>
                     )}
                   </span>
                   <span>
-                    <h2 className="text-xl font-bold leading-snug text-white group-hover:text-teal-light">
+                    <h2 className="text-xl font-bold leading-snug text-heading group-hover:text-accent-text-hover">
                       {item.title}
                       {item.slug === newest && <Badge>Neu</Badge>}
                       {/* only in development: drafts and scheduled ones */}
                       {item.status && <Badge>{item.status}</Badge>}
                     </h2>
-                    <span className="mt-1 block text-slate-400">
+                    <span className="mt-1 block text-ink-muted">
                       {item.description}
                     </span>
-                    <span className="mt-2 block text-sm text-slate-400">
+                    <span className="mt-2 block text-sm text-ink-muted">
                       {formatDate(item.date)}
                     </span>
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden text-teal transition-transform group-hover:translate-x-1 md:block md:pt-1"
+                    className="hidden text-accent-text transition-transform group-hover:translate-x-1 md:block md:pt-1"
                   >
                     →
                   </span>

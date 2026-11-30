@@ -57,7 +57,7 @@ function Document({
         <Links />
         {import.meta.env.PROD && <Analytics />}
       </head>
-      <body className="bg-navy font-brand text-slate-300 antialiased">
+      <body className="bg-page font-brand text-ink antialiased">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -174,16 +174,16 @@ export function ErrorBoundary() {
       <div className="flex min-h-screen flex-col">
         <Header />
         <main className="mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
             {text.label}
           </p>
-          <h1 className="mt-4 text-4xl font-light text-white sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-light text-heading sm:text-5xl">
             {text.heading}
           </h1>
           <p className="mt-6 text-lg">{text.text}</p>
           <a
             href={localize("/", lang)}
-            className="mt-10 rounded-full bg-teal px-6 py-3 font-semibold text-navy transition hover:bg-teal-light"
+            className="mt-10 rounded-full bg-accent px-6 py-3 font-semibold text-on-accent transition hover:bg-accent-hover"
           >
             {text.back}
           </a>

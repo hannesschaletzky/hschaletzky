@@ -8,7 +8,7 @@ export default function Footer() {
   const lang = useLang();
 
   return (
-    <footer className="bg-navy-light">
+    <footer className="bg-surface">
       {/* the four link groups, as wide as their content and spread evenly, so the
           last one ends flush with the logo below */}
       <div className="mx-auto max-w-6xl px-4 pb-14 pt-20 sm:px-6">
@@ -21,7 +21,7 @@ export default function Footer() {
               <p className="flex min-h-14 items-end text-xs font-semibold uppercase tracking-[0.2em] lg:block lg:min-h-0">
                 <a
                   href={group.links[0].href}
-                  className="inline-block py-3 text-teal hover:text-teal-light lg:py-0"
+                  className="inline-block py-3 text-accent-text hover:text-accent-text-hover lg:py-0"
                 >
                   {group.title}
                 </a>
@@ -37,7 +37,7 @@ export default function Footer() {
                         target: "_blank",
                         rel: "noreferrer",
                       })}
-                      className="block break-all py-3 hover:text-white lg:inline lg:py-0"
+                      className="block break-all py-3 hover:text-heading lg:inline lg:py-0"
                     >
                       {link.label}
                       {link.external && <span aria-hidden="true"> ↗</span>}
@@ -51,8 +51,8 @@ export default function Footer() {
       </div>
 
       {/* legal */}
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="border-t border-line/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           {/* copyright and legal links on the left, the logo on the right */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>© {new Date().getFullYear()} Hannes Schaletzky</p>
@@ -61,7 +61,7 @@ export default function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="py-3 hover:text-white lg:py-0"
+                  className="py-3 hover:text-heading lg:py-0"
                 >
                   {link.label}
                 </a>

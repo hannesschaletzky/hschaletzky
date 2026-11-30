@@ -395,13 +395,13 @@ export default function WebsiteSicherheit() {
       <Section
         eyebrow={t.risksEyebrow}
         heading={t.risksHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureNumbers items={t.risks} />
       </Section>
 
       {/* own anchor for the PHP ads: how to check the version yourself, and what I take over */}
-      <section id="php" className="scroll-mt-20 bg-navy-light">
+      <section id="php" className="scroll-mt-20 bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <SectionHeading eyebrow={t.php.eyebrow}>
             {t.php.heading}
@@ -409,13 +409,13 @@ export default function WebsiteSicherheit() {
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
               <p className="text-lg leading-relaxed">{t.php.text}</p>
-              <h3 className="mt-8 font-semibold text-white">
+              <h3 className="mt-8 font-semibold text-heading">
                 {t.php.checkHeading}
               </h3>
               <ol className="mt-4 space-y-3">
                 {t.php.check.map((step, i) => (
                   <li key={step} className="flex gap-4 leading-relaxed">
-                    <span className="w-5 shrink-0 font-semibold tabular-nums text-teal">
+                    <span className="w-5 shrink-0 font-semibold tabular-nums text-accent-text">
                       {i + 1}.
                     </span>
                     {step}
@@ -426,7 +426,7 @@ export default function WebsiteSicherheit() {
                 href="https://www.php.net/supported-versions.php"
                 target="_blank"
                 rel="noreferrer"
-                className="group mt-6 inline-block font-semibold text-teal hover:text-teal-light"
+                className="group mt-6 inline-block font-semibold text-accent-text hover:text-accent-text-hover"
               >
                 {t.php.versionsLink}{" "}
                 <span
@@ -437,8 +437,8 @@ export default function WebsiteSicherheit() {
                 </span>
               </a>
             </div>
-            <div className="rounded-2xl border border-teal/40 p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-white">
+            <div className="rounded-2xl border border-accent/40 p-6 sm:p-8">
+              <h3 className="text-xl font-bold text-heading">
                 {t.php.helpHeading}
               </h3>
               <ul className="mt-6 space-y-4">
@@ -446,7 +446,7 @@ export default function WebsiteSicherheit() {
                   <li key={item} className="flex gap-4 leading-relaxed">
                     <span
                       aria-hidden="true"
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal/15 text-sm font-semibold text-teal"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent-text"
                     >
                       ✓
                     </span>
@@ -460,7 +460,7 @@ export default function WebsiteSicherheit() {
               >
                 {t.php.cta}
               </a>
-              <p className="mt-6 text-sm text-slate-400">{t.php.note}</p>
+              <p className="mt-6 text-sm text-ink-muted">{t.php.note}</p>
             </div>
           </div>
         </div>
@@ -469,20 +469,20 @@ export default function WebsiteSicherheit() {
       <Section
         eyebrow={t.protectionEyebrow}
         heading={t.protectionHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         {/* a list with checks, so it doesn't repeat the numbered risks */}
-        <ul className="max-w-3xl divide-y divide-white/10 border-y border-white/10">
+        <ul className="max-w-3xl divide-y divide-line/10 border-y border-line/10">
           {t.protection.map((item) => (
             <li key={item.title} className="flex gap-5 py-5">
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal/15 font-semibold text-teal"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/15 font-semibold text-accent-text"
               >
                 ✓
               </span>
               <div>
-                <h3 className="font-semibold text-white">{item.title}</h3>
+                <h3 className="font-semibold text-heading">{item.title}</h3>
                 <p className="mt-1 leading-relaxed">{item.text}</p>
               </div>
             </li>
@@ -494,7 +494,7 @@ export default function WebsiteSicherheit() {
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

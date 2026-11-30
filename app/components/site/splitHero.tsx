@@ -78,14 +78,14 @@ export default function SplitHero({
   );
 
   return (
-    <section className="border-b border-white/10">
+    <section className="border-b border-line/10">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-8 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
           {/* balance and pretty: no single word alone on the last line */}
-          <h1 className="text-balance text-4xl font-light leading-tight text-white sm:text-5xl sm:leading-[1.1]">
+          <h1 className="text-balance text-4xl font-light leading-tight text-heading sm:text-5xl sm:leading-[1.1]">
             {title}
             {/* own line, balanced: no single word alone at the end */}
-            <span className="block text-balance font-semibold text-teal">
+            <span className="block text-balance font-semibold text-accent-text">
               {highlight}
             </span>
           </h1>
@@ -105,22 +105,24 @@ export default function SplitHero({
                   href={fact.href}
                   // a column: when a label takes two lines, the prices of the row
                   // still sit at the same height (pushed to the bottom)
-                  className="group flex flex-col rounded-xl border border-white/10 bg-navy-light px-4 py-3 transition hover:-translate-y-0.5 hover:border-teal/50"
+                  className="group flex flex-col rounded-xl border border-line/10 bg-surface px-4 py-3 transition hover:-translate-y-0.5 hover:border-accent/50"
                 >
-                  <span className={`block leading-tight text-teal ${label}`}>
+                  <span
+                    className={`block leading-tight text-accent-text ${label}`}
+                  >
                     {fact.label}
                   </span>
-                  <span className="mt-auto flex items-baseline justify-between gap-2 pt-1 text-xl font-bold text-white">
+                  <span className="mt-auto flex items-baseline justify-between gap-2 pt-1 text-xl font-bold text-heading">
                     {fact.value}
                     <span
                       aria-hidden="true"
-                      className={`text-base text-teal transition-transform ${fact.href?.startsWith("#") ? "group-hover:translate-y-0.5" : "group-hover:translate-x-0.5"}`}
+                      className={`text-base text-accent-text transition-transform ${fact.href?.startsWith("#") ? "group-hover:translate-y-0.5" : "group-hover:translate-x-0.5"}`}
                     >
                       {fact.href?.startsWith("#") ? "↓" : "→"}
                     </span>
                   </span>
                   {fact.caption && (
-                    <span className="block text-xs text-slate-400">
+                    <span className="block text-xs text-ink-muted">
                       {fact.caption}
                     </span>
                   )}
@@ -139,13 +141,13 @@ export default function SplitHero({
                 width={960}
                 height={960}
                 alt="Hannes Schaletzky"
-                className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-teal/50 ring-offset-2 ring-offset-navy sm:h-28 sm:w-28"
+                className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-accent/50 ring-offset-2 ring-offset-page sm:h-28 sm:w-28"
               />
               <dl className="grid grid-cols-[auto_auto] gap-x-4 gap-y-3 min-[360px]:gap-x-7 sm:gap-x-12 sm:gap-y-4">
                 {facts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className={`text-slate-400 ${label}`}>{fact.label}</dt>
-                    <dd className="mt-0.5 whitespace-nowrap text-base font-bold leading-snug text-white sm:text-xl">
+                    <dt className={`text-ink-muted ${label}`}>{fact.label}</dt>
+                    <dd className="mt-0.5 whitespace-nowrap text-base font-bold leading-snug text-heading sm:text-xl">
                       {fact.value.split(" · ").map((part, i) => (
                         <span key={part}>
                           {i > 0 && (
@@ -161,7 +163,7 @@ export default function SplitHero({
             </div>
           )}
           {factsNote && (
-            <p className="mt-2 text-sm text-slate-400">{factsNote}</p>
+            <p className="mt-2 text-sm text-ink-muted">{factsNote}</p>
           )}
 
           {byline ? (
@@ -178,10 +180,10 @@ export default function SplitHero({
               <div className="min-w-0 flex-1 sm:flex-none">
                 {buttons}
                 <p className="mt-3.5 pl-3 text-sm leading-tight sm:text-base">
-                  <span className="block font-semibold text-white">
+                  <span className="block font-semibold text-heading">
                     {byline.name}
                   </span>
-                  <span className="block text-slate-400">{byline.role}</span>
+                  <span className="block text-ink-muted">{byline.role}</span>
                 </p>
               </div>
             </div>

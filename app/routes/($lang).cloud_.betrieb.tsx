@@ -301,7 +301,7 @@ export default function Betrieb() {
       <Section
         eyebrow={t.whatEyebrow}
         heading={t.whatHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureTable items={t.what} />
       </Section>
@@ -316,17 +316,14 @@ export default function Betrieb() {
       </Section>
 
       {/* proof: the integration platform I still look after */}
-      <ProjectsSection
-        ids={["platform", "bridge"]}
-        className="bg-navy-lighter"
-      />
+      <ProjectsSection ids={["platform", "bridge"]} className="bg-band" />
       <Testimonials only="Tien Hào Vu" />
 
       {/* process */}
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>

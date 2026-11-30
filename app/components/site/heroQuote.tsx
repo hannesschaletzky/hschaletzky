@@ -13,8 +13,8 @@ export default function HeroQuote({ name }: { name: string }) {
   const quote = testimonials.find((x) => x.name === name);
   if (!quote) return null;
   return (
-    <figure className="rounded-2xl border border-white/10 bg-navy-light p-8">
-      <blockquote className="border-l-2 border-teal pl-5 text-lg leading-relaxed text-white">
+    <figure className="rounded-2xl border border-line/10 bg-surface p-8">
+      <blockquote className="border-l-2 border-accent pl-5 text-lg leading-relaxed text-heading">
         {lang === "de" ? "„" : "“"}
         {(quote.short ?? quote.quote)[lang]}
         {lang === "de" ? "“" : "”"}
@@ -31,14 +31,14 @@ export default function HeroQuote({ name }: { name: string }) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal/15 font-bold text-teal"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 font-bold text-accent-text"
           >
             {quote.name[0]}
           </span>
         )}
         <span>
-          <span className="block font-semibold text-white">{quote.name}</span>
-          <span className="block text-sm text-slate-400">
+          <span className="block font-semibold text-heading">{quote.name}</span>
+          <span className="block text-sm text-ink-muted">
             {quote.role[lang]}
           </span>
         </span>

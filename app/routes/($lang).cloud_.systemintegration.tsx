@@ -275,7 +275,7 @@ export default function Systemintegration() {
       <Section
         eyebrow={t.systemsEyebrow}
         heading={t.systemsHeading}
-        className="bg-navy-lighter"
+        className="bg-band"
       >
         <FeatureTable items={t.systems} />
       </Section>
@@ -290,17 +290,14 @@ export default function Systemintegration() {
       </Section>
 
       {/* proof: the platform this is all based on */}
-      <ProjectsSection
-        ids={["platform", "bridge"]}
-        className="bg-navy-lighter"
-      />
+      <ProjectsSection ids={["platform", "bridge"]} className="bg-band" />
       <Testimonials only="Tien Hào Vu" />
 
       {/* process */}
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-navy-light"
+        className="bg-surface"
       >
         <ClimbSteps steps={t.steps} />
       </Section>
