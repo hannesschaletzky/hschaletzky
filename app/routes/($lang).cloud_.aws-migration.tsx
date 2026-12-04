@@ -1,4 +1,5 @@
 import type { MetaFunction } from "react-router";
+import ArchitectureLink, { diagrams } from "~/components/site/architecture";
 import OfferPage from "~/components/site/offerPage";
 import Section from "~/components/site/section";
 import FeatureHeadlines from "~/components/site/featureHeadlines";
@@ -302,7 +303,18 @@ export default function AwsMigration() {
       </Section>
 
       {/* proof: the Vercel to AWS move */}
-      <ProjectsSection ids={["vorsorge"]} className="bg-band" />
+      <ProjectsSection
+        ids={["vorsorge"]}
+        className="bg-band"
+        // the approved architecture of the migrated environment
+        links={() => (
+          <ArchitectureLink
+            diagram={diagrams.vorsorge}
+            label={lang === "de" ? "Architektur ansehen" : "View architecture"}
+            className="rounded-full border border-accent/40 px-3 py-1 text-sm font-semibold text-accent-text hover:-translate-y-0.5 hover:border-accent hover:text-accent-text-hover"
+          />
+        )}
+      />
       <Testimonials only="Dr. Katharina Eller" />
 
       {/* process */}

@@ -883,6 +883,272 @@ export const diagrams = {
       },
     ],
   },
+  // tilde ventures, approved 04.12.2026
+  vorsorge: {
+    title: {
+      de: "Eigene AWS-Umgebung für eine Vorsorge-Plattform",
+      en: "Own AWS environment for a care directive platform",
+    },
+    sub: {
+      de: "Next.js-App mit Staging und Produktion, komplett als Code mit OpenTofu. Deployments laufen über GitHub Actions ohne gespeicherte Zugangsschlüssel.",
+      en: "Next.js app with staging and production, fully defined as code with OpenTofu. Deployments run through GitHub Actions without stored access keys.",
+    },
+    viewBox: "30 130 1140 710",
+    frames: [
+      {
+        x: 250,
+        y: 270,
+        w: 900,
+        h: 550,
+        label: {
+          de: "AWS · eu-central-1 (Frankfurt)",
+          en: "AWS · eu-central-1 (Frankfurt)",
+        },
+      },
+      {
+        x: 280,
+        y: 310,
+        w: 560,
+        h: 480,
+        label: {
+          de: "VPC · öffentliche und private Subnetze",
+          en: "VPC · public and private subnets",
+        },
+      },
+    ],
+    nodes: [
+      {
+        x: 50,
+        y: 360,
+        w: 160,
+        h: 70,
+        title: { de: "Nutzer", en: "Users" },
+        text: { de: "im Browser", en: "in the browser" },
+        tone: "external",
+      },
+      {
+        x: 40,
+        y: 150,
+        w: 220,
+        h: 80,
+        title: { de: "Externe Dienste", en: "External services" },
+        text: {
+          de: "Stripe, Google-Anmeldung,\nE-Mail (SMTP)",
+          en: "Stripe, Google sign-in,\nemail (SMTP)",
+        },
+        tone: "external",
+      },
+      {
+        x: 480,
+        y: 150,
+        w: 440,
+        h: 80,
+        title: { de: "GitHub Actions", en: "GitHub Actions" },
+        text: {
+          de: "Build, Migration, Deploy, OpenTofu plan & apply\nZugriff per OIDC, ohne gespeicherte Schlüssel",
+          en: "build, migration, deploy, OpenTofu plan & apply\naccess via OIDC, no stored keys",
+        },
+        tone: "external",
+      },
+      {
+        x: 310,
+        y: 360,
+        w: 240,
+        h: 76,
+        title: { de: "Load Balancer", en: "Load balancer" },
+        text: {
+          de: "HTTPS mit ACM-Zertifikat",
+          en: "HTTPS with ACM certificate",
+        },
+      },
+      {
+        x: 580,
+        y: 360,
+        w: 230,
+        h: 76,
+        title: { de: "NAT Gateway", en: "NAT gateway" },
+        text: { de: "nur ausgehender Verkehr", en: "outbound traffic only" },
+      },
+      {
+        x: 310,
+        y: 490,
+        w: 240,
+        h: 90,
+        title: { de: "Next.js-App", en: "Next.js app" },
+        text: {
+          de: "ECS Fargate\nAuto-Scaling nach Last",
+          en: "ECS Fargate\nauto-scaling by load",
+        },
+        tone: "highlight",
+      },
+      {
+        x: 580,
+        y: 490,
+        w: 230,
+        h: 90,
+        title: { de: "Migrator", en: "Migrator" },
+        text: {
+          de: "Datenbank-Migrationen\nvor jedem Deploy",
+          en: "database migrations\nbefore every deploy",
+        },
+      },
+      {
+        x: 430,
+        y: 670,
+        w: 260,
+        h: 90,
+        title: { de: "PostgreSQL (RDS)", en: "PostgreSQL (RDS)" },
+        text: {
+          de: "Multi-AZ, KMS-verschlüsselt\nprivates Subnetz",
+          en: "multi-AZ, KMS-encrypted\nprivate subnet",
+        },
+      },
+      {
+        x: 870,
+        y: 320,
+        w: 250,
+        h: 70,
+        title: { de: "ECR", en: "ECR" },
+        text: { de: "Container-Images", en: "container images" },
+      },
+      {
+        x: 870,
+        y: 420,
+        w: 250,
+        h: 76,
+        title: { de: "Secrets Manager", en: "Secrets Manager" },
+        text: {
+          de: "Datenbank, Stripe, Google, E-Mail",
+          en: "database, Stripe, Google, email",
+        },
+      },
+      {
+        x: 870,
+        y: 530,
+        w: 250,
+        h: 90,
+        title: { de: "Nächtlicher Cleanup", en: "Nightly cleanup" },
+        text: {
+          de: "EventBridge Scheduler\nund Lambda",
+          en: "EventBridge Scheduler\nand Lambda",
+        },
+      },
+      {
+        x: 870,
+        y: 670,
+        w: 250,
+        h: 76,
+        title: { de: "CloudWatch", en: "CloudWatch" },
+        text: {
+          de: "Logs aller Container und Tasks",
+          en: "logs of all containers and tasks",
+        },
+      },
+    ],
+    edges: [
+      {
+        points: [
+          [210, 395],
+          [310, 395],
+        ],
+        label: { x: 260, y: 372, text: { de: "HTTPS", en: "HTTPS" } },
+      },
+      {
+        points: [
+          [430, 436],
+          [430, 490],
+        ],
+      },
+      {
+        points: [
+          [490, 580],
+          [490, 670],
+        ],
+        label: {
+          x: 490,
+          y: 625,
+          text: { de: "Daten", en: "data" },
+          onFrame: true,
+        },
+      },
+      {
+        points: [
+          [640, 580],
+          [640, 670],
+        ],
+        label: {
+          x: 640,
+          y: 625,
+          text: { de: "Schema", en: "schema" },
+          onFrame: true,
+        },
+      },
+      {
+        points: [
+          [530, 490],
+          [530, 463],
+          [640, 463],
+          [640, 436],
+        ],
+        label: {
+          x: 585,
+          y: 463,
+          text: { de: "ausgehend", en: "outbound" },
+          onFrame: true,
+        },
+      },
+      {
+        points: [
+          [695, 360],
+          [695, 250],
+          [150, 250],
+          [150, 230],
+        ],
+        label: {
+          x: 400,
+          y: 250,
+          text: { de: "Zahlung, Login, E-Mail", en: "payment, login, email" },
+        },
+      },
+      {
+        points: [
+          [920, 190],
+          [995, 190],
+          [995, 320],
+        ],
+        label: { x: 995, y: 250, text: { de: "Images", en: "images" } },
+      },
+      {
+        points: [
+          [870, 458],
+          [840, 458],
+          [840, 535],
+          [810, 535],
+        ],
+        label: {
+          x: 840,
+          y: 497,
+          text: { de: "Secrets", en: "secrets" },
+          onFrame: true,
+        },
+      },
+      {
+        points: [
+          [870, 600],
+          [850, 600],
+          [850, 805],
+          [360, 805],
+          [360, 580],
+        ],
+        label: {
+          x: 600,
+          y: 805,
+          text: { de: "nachts um 3 Uhr", en: "nightly at 3 am" },
+          onFrame: true,
+        },
+      },
+    ],
+  },
 } satisfies Record<string, Diagram>;
 
 const colors = {

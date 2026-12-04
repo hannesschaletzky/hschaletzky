@@ -256,7 +256,7 @@ const text = {
 };
 
 // diagrams behind each project, shown once the client has approved them
-// (blu: 19.11.2026; BundesIdent is open source). Not yet approved ones live in
+// (blu: 19.11.2026; tilde: 04.12.2026; BundesIdent is open source). Not yet approved ones live in
 // a local, git-ignored file, so they only exist on the dev server
 const local = import.meta.glob<{ unapproved: Record<string, Diagram> }>(
   "../components/site/diagrams.unapproved.ts",
@@ -282,11 +282,16 @@ const architecture: Record<
     },
   ],
   bridge: [{ diagram: diagrams.bridge, label: showArchitecture }],
-  vorsorge: unapproved.vorsorge
-    ? [{ diagram: unapproved.vorsorge, label: showArchitecture }]
-    : [],
+  vorsorge: [{ diagram: diagrams.vorsorge, label: showArchitecture }],
   bundesident: [{ diagram: diagrams.bundesident, label: showArchitecture }],
 };
+// not yet approved diagrams from the local file join their project's card
+// (dev server only), keyed by project id
+for (const [id, diagram] of Object.entries(unapproved)) {
+  if (id in architecture) {
+    architecture[id as ProjectId].push({ diagram, label: showArchitecture });
+  }
+}
 
 export const meta: MetaFunction = ({ params }) => {
   const lang = langFromParams(params);

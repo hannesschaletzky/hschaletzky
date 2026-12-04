@@ -166,9 +166,12 @@ export function ProjectCards({
 export default function ProjectsSection({
   ids,
   className,
+  links,
 }: {
   ids: ProjectId[];
   className?: string;
+  // e.g. a link to a practice example below the text of a card
+  links?: (id: ProjectId) => ReactNode;
 }) {
   const lang = useLang();
   return (
@@ -187,7 +190,7 @@ export default function ProjectsSection({
         >
           {lang === "de" ? "Aus der Praxis." : "From practice."}
         </SectionHeading>
-        <ProjectCards ids={ids} />
+        <ProjectCards ids={ids} links={links} />
       </div>
     </section>
   );
