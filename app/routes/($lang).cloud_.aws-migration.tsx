@@ -5,7 +5,7 @@ import Section from "~/components/site/section";
 import FeatureHeadlines from "~/components/site/featureHeadlines";
 import ClimbSteps from "~/components/site/climbSteps";
 import FeatureChecks from "~/components/site/featureChecks";
-import { pageMeta } from "~/components/site/pageMeta";
+import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import ProjectsSection from "~/components/site/projects";
 import Testimonials from "~/components/site/testimonials";
@@ -263,13 +263,22 @@ const text = {
 
 export const meta: MetaFunction = ({ params }) => {
   const lang = langFromParams(params);
-  return pageMeta({
-    title: text[lang].title,
-    description: text[lang].description,
-    path: "/cloud/aws-migration",
-    image: "cloud-aws-migration",
-    lang,
-  });
+  return [
+    ...pageMeta({
+      title: text[lang].title,
+      description: text[lang].description,
+      path: "/cloud/aws-migration",
+      image: "cloud-aws-migration",
+      lang,
+    }),
+    serviceJsonLd({
+      name: lang === "de" ? "Migration nach AWS" : "Migration to AWS",
+      description: text[lang].description,
+      path: "/cloud/aws-migration",
+      lang,
+      faqs: text[lang].faqs,
+    }),
+  ];
 };
 
 export default function AwsMigration() {

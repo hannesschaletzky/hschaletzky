@@ -135,7 +135,18 @@ export const businessJsonLd = (lang: Lang) => ({
         ),
       ],
     },
-    knowsAbout: ["System integration", "AWS", "Node.js", "TypeScript"],
+    knowsAbout: [
+      "System integration",
+      "Xurrent (formerly 4me)",
+      "IT service management",
+      "CMDB",
+      "Microsoft Intune",
+      "Microsoft Entra ID",
+      "Microsoft Graph",
+      "AWS",
+      "Node.js",
+      "TypeScript",
+    ],
   },
 });
 
@@ -158,9 +169,90 @@ export const personJsonLd = {
       name: "University of Augsburg",
     },
     knowsLanguage: ["de", "en", "fr"],
+    knowsAbout: [
+      "System integration",
+      "Xurrent (formerly 4me)",
+      "IT service management",
+      "CMDB",
+      "Microsoft Intune",
+      "Microsoft Entra ID",
+      "Microsoft Graph",
+      "AWS",
+      "Node.js",
+      "TypeScript",
+    ],
     sameAs: [
       "https://linkedin.com/in/hannesschaletzky/",
       "https://github.com/hannesschaletzky",
+      "https://blog.hschaletzky.com",
     ],
   },
 };
+
+// structured data for a page of the cloud area: the service, the path to it
+// (start › cloud › service) and its questions with answers
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+  lang,
+  faqs,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  lang: Lang;
+  faqs: { question: string; answer: string }[];
+}) {
+  const url = siteUrl + localize(path, lang);
+  const de = lang === "de";
+  const crumbs = [
+    { name: de ? "Start" : "Home", url: siteUrl + localize("/", lang) },
+    {
+      name: de ? "Cloud & Integrationen" : "Cloud & Integrations",
+      url: siteUrl + localize("/cloud", lang),
+    },
+    ...(path === "/cloud" ? [] : [{ name, url }]),
+  ];
+  return {
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          name,
+          description,
+          url,
+          serviceType: name,
+          provider: {
+            "@type": "ProfessionalService",
+            name: "Hannes Schaletzky",
+            url: siteUrl,
+          },
+          areaServed: ["Germany", "Austria", "Switzerland"].map((country) => ({
+            "@type": "Country",
+            name: country,
+          })),
+          inLanguage: lang,
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((crumb, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: crumb.name,
+            item: crumb.url,
+          })),
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        },
+      ],
+    },
+  };
+}

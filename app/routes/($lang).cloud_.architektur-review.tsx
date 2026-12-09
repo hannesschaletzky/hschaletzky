@@ -4,7 +4,7 @@ import Section from "~/components/site/section";
 import ClimbSteps from "~/components/site/climbSteps";
 import FeatureStrokes from "~/components/site/featureStrokes";
 import FeatureTable from "~/components/site/featureTable";
-import { pageMeta } from "~/components/site/pageMeta";
+import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import { langFromParams, langLoader, localize, useLang } from "~/i18n";
 
@@ -274,13 +274,22 @@ const text = {
 
 export const meta: MetaFunction = ({ params }) => {
   const lang = langFromParams(params);
-  return pageMeta({
-    title: text[lang].title,
-    description: text[lang].description,
-    path: "/cloud/architektur-review",
-    image: "cloud-architektur-review",
-    lang,
-  });
+  return [
+    ...pageMeta({
+      title: text[lang].title,
+      description: text[lang].description,
+      path: "/cloud/architektur-review",
+      image: "cloud-architektur-review",
+      lang,
+    }),
+    serviceJsonLd({
+      name: lang === "de" ? "Architektur-Review" : "Architecture review",
+      description: text[lang].description,
+      path: "/cloud/architektur-review",
+      lang,
+      faqs: text[lang].faqs,
+    }),
+  ];
 };
 
 export default function ArchitekturReview() {

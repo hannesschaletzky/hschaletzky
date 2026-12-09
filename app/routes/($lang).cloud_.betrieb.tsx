@@ -4,7 +4,7 @@ import Section from "~/components/site/section";
 import ClimbSteps from "~/components/site/climbSteps";
 import FeatureStrokes from "~/components/site/featureStrokes";
 import FeatureTable from "~/components/site/featureTable";
-import { pageMeta } from "~/components/site/pageMeta";
+import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import ProjectsSection from "~/components/site/projects";
 import Testimonials from "~/components/site/testimonials";
@@ -277,13 +277,23 @@ const text = {
 
 export const meta: MetaFunction = ({ params }) => {
   const lang = langFromParams(params);
-  return pageMeta({
-    title: text[lang].title,
-    description: text[lang].description,
-    path: "/cloud/betrieb",
-    image: "cloud-betrieb",
-    lang,
-  });
+  return [
+    ...pageMeta({
+      title: text[lang].title,
+      description: text[lang].description,
+      path: "/cloud/betrieb",
+      image: "cloud-betrieb",
+      lang,
+    }),
+    serviceJsonLd({
+      name:
+        lang === "de" ? "Betrieb & Rufbereitschaft" : "Operations & on-call",
+      description: text[lang].description,
+      path: "/cloud/betrieb",
+      lang,
+      faqs: text[lang].faqs,
+    }),
+  ];
 };
 
 export default function Betrieb() {

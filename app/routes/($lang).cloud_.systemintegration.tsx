@@ -4,7 +4,7 @@ import Section from "~/components/site/section";
 import ClimbSteps from "~/components/site/climbSteps";
 import FeatureNumbers from "~/components/site/featureNumbers";
 import FeatureTable from "~/components/site/featureTable";
-import { pageMeta } from "~/components/site/pageMeta";
+import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import ProjectsSection from "~/components/site/projects";
 import Testimonials from "~/components/site/testimonials";
@@ -15,7 +15,7 @@ export const loader = langLoader;
 // offer page for system integration, linked from the cloud services list
 const text = {
   de: {
-    title: "Systemintegration: ITSM, MDM & Microsoft | Hannes Schaletzky",
+    title: "Systemintegration: Xurrent, Intune & Microsoft | Hannes Schaletzky",
     description:
       "Ich verbinde ITSM, MDM und Microsoft-Umgebungen wie Xurrent, Intune und Entra ID, auch hinter der Firewall. Festpreis nach kostenlosem Erstgespräch.",
     hero: {
@@ -29,7 +29,7 @@ const text = {
     systems: [
       {
         title: "ITSM",
-        text: "Xurrent als zentrale Stelle für Tickets, Assets und Abläufe.",
+        text: "Xurrent (früher 4me) als zentrale Stelle für Tickets, Assets und Abläufe.",
       },
       {
         title: "MDM",
@@ -37,7 +37,7 @@ const text = {
       },
       {
         title: "Identity & Microsoft",
-        text: "Entra ID und Exchange: Benutzer, Gruppen und Postfächer, gesteuert aus Ihren Abläufen.",
+        text: "Entra ID und Exchange über Microsoft Graph: Benutzer, Gruppen und Postfächer, gesteuert aus Ihren Abläufen.",
       },
       {
         title: "On-Prem",
@@ -51,11 +51,11 @@ const text = {
     tasks: [
       {
         title: "Geräte als Assets",
-        text: "Geräte aus dem MDM landen automatisch und aktuell als Assets im Ticketsystem.",
+        text: "Geräte aus dem MDM landen automatisch und aktuell als Assets in der CMDB Ihres Ticketsystems.",
       },
       {
-        title: "Benutzer per Ticket",
-        text: "Ein Ticket legt Benutzer in Entra an, ändert Gruppen oder sperrt den Zugang.",
+        title: "On- und Offboarding per Ticket",
+        text: "Ein Ticket legt neue Mitarbeitende in Entra an, ändert ihre Gruppen oder sperrt beim Austritt den Zugang.",
       },
       {
         title: "Postfächer einrichten",
@@ -132,7 +132,8 @@ const text = {
     more: "Alle Leistungen im Überblick",
   },
   en: {
-    title: "System integration: ITSM, MDM & Microsoft | Hannes Schaletzky",
+    title:
+      "System integration: Xurrent, Intune & Microsoft | Hannes Schaletzky",
     description:
       "I connect ITSM, MDM and Microsoft environments such as Xurrent, Intune and Entra ID, including behind the firewall. Fixed price after a free intro call.",
     hero: {
@@ -146,7 +147,7 @@ const text = {
     systems: [
       {
         title: "ITSM",
-        text: "Xurrent as the central place for tickets, assets and workflows.",
+        text: "Xurrent (formerly 4me) as the central place for tickets, assets and workflows.",
       },
       {
         title: "MDM",
@@ -154,7 +155,7 @@ const text = {
       },
       {
         title: "Identity & Microsoft",
-        text: "Entra ID and Exchange: users, groups and mailboxes, driven by your workflows.",
+        text: "Entra ID and Exchange via Microsoft Graph: users, groups and mailboxes, driven by your workflows.",
       },
       {
         title: "On-prem",
@@ -167,11 +168,11 @@ const text = {
     tasks: [
       {
         title: "Devices as assets",
-        text: "Devices from the MDM show up automatically and up to date as assets in the ticket system.",
+        text: "Devices from the MDM show up automatically and up to date as assets in your ticket system's CMDB.",
       },
       {
-        title: "Users by ticket",
-        text: "A ticket creates users in Entra, changes groups or blocks access.",
+        title: "Onboarding and offboarding by ticket",
+        text: "A ticket creates new employees in Entra, changes their groups or blocks access when they leave.",
       },
       {
         title: "Setting up mailboxes",
@@ -251,13 +252,22 @@ const text = {
 
 export const meta: MetaFunction = ({ params }) => {
   const lang = langFromParams(params);
-  return pageMeta({
-    title: text[lang].title,
-    description: text[lang].description,
-    path: "/cloud/systemintegration",
-    image: "cloud-systemintegration",
-    lang,
-  });
+  return [
+    ...pageMeta({
+      title: text[lang].title,
+      description: text[lang].description,
+      path: "/cloud/systemintegration",
+      image: "cloud-systemintegration",
+      lang,
+    }),
+    serviceJsonLd({
+      name: lang === "de" ? "Systemintegration" : "System integration",
+      description: text[lang].description,
+      path: "/cloud/systemintegration",
+      lang,
+      faqs: text[lang].faqs,
+    }),
+  ];
 };
 
 export default function Systemintegration() {

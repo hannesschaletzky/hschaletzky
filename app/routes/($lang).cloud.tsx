@@ -8,7 +8,7 @@ import FaqSection from "~/components/site/faqSection";
 import Footer from "~/components/site/footer";
 import Header from "~/components/site/header";
 import { ProjectCards, type ProjectId } from "~/components/site/projects";
-import { pageMeta } from "~/components/site/pageMeta";
+import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import SectionHeading from "~/components/site/sectionHeading";
 import StackSection from "~/components/site/stackSection";
 import Testimonials from "~/components/site/testimonials";
@@ -295,13 +295,22 @@ for (const [id, diagram] of Object.entries(unapproved)) {
 
 export const meta: MetaFunction = ({ params }) => {
   const lang = langFromParams(params);
-  return pageMeta({
-    title: text[lang].title,
-    description: text[lang].description,
-    path: "/cloud",
-    image: "cloud",
-    lang,
-  });
+  return [
+    ...pageMeta({
+      title: text[lang].title,
+      description: text[lang].description,
+      path: "/cloud",
+      image: "cloud",
+      lang,
+    }),
+    serviceJsonLd({
+      name: lang === "de" ? "Cloud & Integrationen" : "Cloud & Integrations",
+      description: text[lang].description,
+      path: "/cloud",
+      lang,
+      faqs: text[lang].faqs,
+    }),
+  ];
 };
 
 // the client voice next to the hero; the list further down leaves it out
