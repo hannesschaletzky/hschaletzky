@@ -75,7 +75,7 @@
     "from": "02.2022",
     "until": "02.2022",
     "employer": "🦠",
-    "url": "https://quarantine.hschaletzky.com",
+    "url": "https://quarantine.tzky.dev",
     "repo": "https://github.com/hannesschaletzky/quarantine_list",
     "stack": ["Next.js", "TypeScript", "React", "Tailwind", "SQLite"]
   },
@@ -85,7 +85,7 @@
     "from": "11.2021",
     "until": "03.2022",
     "employer": "🎯",
-    "url": "https://focus.hschaletzky.com",
+    "url": "https://focus.tzky.dev",
     "repo": "https://github.com/hannesschaletzky/focusgame",
     "stack": ["Next.js", "TypeScript", "React", "SQLite", "Docker"]
   },
