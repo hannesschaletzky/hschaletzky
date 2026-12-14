@@ -297,12 +297,7 @@ export default function ArchitekturReview() {
   const t = text[lang];
 
   return (
-    <OfferPage
-      area="cloud"
-      current="/cloud/architektur-review"
-      hero={t.hero}
-      faq={{ heading: t.faqHeading, faqs: t.faqs }}
-    >
+    <OfferPage hero={t.hero} faq={{ heading: t.faqHeading, faqs: t.faqs }}>
       {/* when it pays off */}
       <Section
         eyebrow={t.whenEyebrow}

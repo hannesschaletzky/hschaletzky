@@ -4,17 +4,12 @@ import { getSiteMap } from "~/components/site/siteNav";
 // sitemap.xml (legal pages are noindex)
 export const siteUrl = "https://hschaletzky.com";
 
-// every page of the navigation (start page first), without external links, the
-// guide (its articles come from ratgeber.server.ts) and mail or phone links
+// every page of the navigation (start page first), without external links and
+// mail or phone links
 export const sitePages = [
   "/",
   ...getSiteMap("de")
     .flatMap((group) => group.links)
-    .filter(
-      (link) =>
-        !link.external &&
-        link.href.startsWith("/") &&
-        !link.href.startsWith("/ratgeber"),
-    )
+    .filter((link) => !link.external && link.href.startsWith("/"))
     .map((link) => link.href),
 ];

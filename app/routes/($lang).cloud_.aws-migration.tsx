@@ -287,8 +287,6 @@ export default function AwsMigration() {
 
   return (
     <OfferPage
-      area="cloud"
-      current="/cloud/aws-migration"
       hero={t.hero}
       heroQuote="Dr. Katharina Eller"
       faq={{ heading: t.faqHeading, faqs: t.faqs }}

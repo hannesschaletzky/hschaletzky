@@ -301,12 +301,7 @@ export default function Betrieb() {
   const t = text[lang];
 
   return (
-    <OfferPage
-      area="cloud"
-      current="/cloud/betrieb"
-      hero={t.hero}
-      faq={{ heading: t.faqHeading, faqs: t.faqs }}
-    >
+    <OfferPage hero={t.hero} faq={{ heading: t.faqHeading, faqs: t.faqs }}>
       {/* what I look after */}
       <Section
         eyebrow={t.whatEyebrow}

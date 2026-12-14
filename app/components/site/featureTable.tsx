@@ -1,7 +1,7 @@
 type Item = { title: string; text: string };
 
 // one point per row over the full width: the titles stand in one column, so the
-// eye reads them top to bottom; good for long lists (e.g. the check-up areas)
+// eye reads them top to bottom; good for long lists
 export default function FeatureTable({ items }: { items: Item[] }) {
   return (
     <ol className="border-t border-line/15">

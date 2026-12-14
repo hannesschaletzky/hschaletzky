@@ -5,9 +5,7 @@ import SectionHeading from "~/components/site/sectionHeading";
 import { useLang } from "~/i18n";
 
 // only quotes with permission to publish them
-// "cloud" ones show on the home and cloud pages, "websites" ones on the websites page
 export type Testimonial = {
-  group: "cloud" | "websites";
   quote: { de: string; en: string };
   short?: { de: string; en: string };
   name: string;
@@ -23,7 +21,6 @@ export const testimonials: Testimonial[] = [
       de: "Dank Hannes läuft unsere App heute in einer eigenen, sicheren AWS-Umgebung statt auf Vercel. Mit Staging-System und automatisierten Tests sind wir für den Umgang mit sensiblen Vorsorgedaten deutlich besser aufgestellt.",
       en: "Thanks to Hannes, our app now runs in its own secure AWS environment instead of on Vercel. With a staging system and automated tests, we are much better prepared to handle sensitive health care directive data.",
     },
-    group: "cloud",
     name: "Dr. Katharina Eller",
     role: {
       de: "Co-Founder & CTO, tilde ventures GmbH",
@@ -37,7 +34,6 @@ export const testimonials: Testimonial[] = [
       de: "Hannes hat unsere Integrationsplattform eigenständig aufgebaut und betreut sie bis heute. Sie verarbeitet jede Woche Hunderte Integrationen auf echten Kundendaten – zuverlässig und ohne dass wir uns darum Sorgen machen müssen.",
       en: "Hannes built our integration platform on his own and still looks after it today. It processes hundreds of integrations every week on real customer data – reliably, and without us having to worry about it.",
     },
-    group: "cloud",
     name: "Tien Hào Vu",
     role: {
       de: "Head of Service & Management Consulting, blu Systems GmbH",
@@ -46,45 +42,17 @@ export const testimonials: Testimonial[] = [
     href: "https://www.linkedin.com/in/tien-h%C3%A0o-vu-89a447122/",
     logo: logos.blu,
   },
-  // Google reviews, shortened at the […]
-  {
-    group: "websites",
-    quote: {
-      de: "Ich bin sehr zufrieden mit Hannes! Als Kunde kann ich sagen, dass die Server zuverlässig laufen und das Hosting einwandfrei funktioniert. Auch beim Aufbau meiner Website wurde ich super unterstützt. Schneller Service, kompetente Hilfe und insgesamt eine klare Empfehlung!",
-      en: "I'm very happy with Hannes! As a client I can say that the servers run reliably and the hosting works flawlessly. I also got great support building my website. Fast service, competent help and overall a clear recommendation!",
-    },
-    // only the part about the website, for the new-website page; […] marks the cut
-    short: {
-      de: "[…] beim Aufbau meiner Website wurde ich super unterstützt. Schneller Service, kompetente Hilfe und insgesamt eine klare Empfehlung!",
-      en: "[…] great support building my website. Fast service, competent help and overall a clear recommendation!",
-    },
-    name: "Lucas Thiel",
-    role: { de: "Beach Factory", en: "Beach Factory" },
-    href: "https://www.beach-factory.com/",
-    logo: logos.beachFactory,
-  },
-  {
-    group: "websites",
-    quote: {
-      de: "Hannes hat mir bei meiner bestehenden Website-Lösung komplett remote geholfen. Nach Rücksprache mit mir hat er die Website optimiert (UX, Performance, Sicherheit). Sie ist jetzt übersichtlicher, schneller, besser auffindbar und das Erscheinungsbild wirkt professioneller. […] Hannes erklärt alles verständlich, auf Augenhöhe und beantwortet Nachfragen schnell und gewissenhaft.",
-      en: "Hannes helped me with my existing website entirely remotely. After talking it through with me, he optimised the website (UX, performance, security). It is now clearer, faster, easier to find, and looks more professional. […] Hannes explains everything clearly, as an equal, and answers follow-up questions quickly and conscientiously.",
-    },
-    name: "Lena Z.",
-    role: { de: "Google-Rezension", en: "Google review" },
-  },
 ];
 
 // stacked rows without boxes – who on the left, the quote on the right
 // (on phones the name comes below the quote)
 export default function Testimonials({
-  group = "cloud",
   only,
   className = "",
   centered,
   short,
   after,
 }: {
-  group?: Testimonial["group"];
   // a single quote by name, e.g. on an offer page
   only?: string;
   className?: string;
@@ -101,9 +69,7 @@ export default function Testimonials({
   // the hero of the page already shows this quote, so it doesn't repeat here
   const inHero = useHeroQuote();
   // (from lg up, where the hero shows it; phones don't see the hero column)
-  const shown = testimonials.filter(
-    (x) => x.group === group && (!only || x.name === only),
-  );
+  const shown = testimonials.filter((x) => !only || x.name === only);
   if (shown.length === 0) return null;
   const onlyHero = shown.every((x) => x.name === inHero);
 

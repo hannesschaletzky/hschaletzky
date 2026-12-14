@@ -108,7 +108,7 @@ export const phone = {
 export const mail = "info@hschaletzky.com";
 
 // the legal pages exist in German only
-export const legalPaths = ["/impressum", "/datenschutz", "/widerruf"];
+export const legalPaths = ["/impressum", "/datenschutz"];
 
 // German-only pages: the language switch leads to the English start page
 export function isGermanOnly(pathname: string) {
@@ -122,17 +122,5 @@ export function getLegalLinks(lang: Lang) {
       label: lang === "de" ? "Datenschutz" : "Privacy policy",
       href: "/datenschutz",
     },
-    {
-      label: lang === "de" ? "Widerruf" : "Right of withdrawal",
-      href: "/widerruf",
-    },
   ];
-}
-
-// name and role next to the photo in the hero of the website pages
-export function getByline(lang: Lang) {
-  return {
-    role: lang === "de" ? "Webdesign Berlin" : "Web design Berlin",
-    name: "Hannes Schaletzky",
-  };
 }

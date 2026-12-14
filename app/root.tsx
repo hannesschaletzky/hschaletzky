@@ -94,8 +94,9 @@ function Analytics() {
   );
 }
 
-// the website business is closed (2026-11-30): its pages, the guide and the
-// old addresses that once led there answer 410 Gone, so Google drops them
+// the website business moved to IT-Wart (2026-12): its former pages, the guide
+// and the old addresses that once led there answer 410 Gone, so search engines
+// drop them
 const gonePrefixes = ["/websites", "/ratgeber"];
 const goneOld = [
   "/website-check-up",

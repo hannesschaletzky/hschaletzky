@@ -275,12 +275,7 @@ export default function Systemintegration() {
   const t = text[lang];
 
   return (
-    <OfferPage
-      area="cloud"
-      current="/cloud/systemintegration"
-      hero={t.hero}
-      faq={{ heading: t.faqHeading, faqs: t.faqs }}
-    >
+    <OfferPage hero={t.hero} faq={{ heading: t.faqHeading, faqs: t.faqs }}>
       {/* systems */}
       <Section
         eyebrow={t.systemsEyebrow}
