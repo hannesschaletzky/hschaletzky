@@ -22,9 +22,11 @@ export default function Datenschutz() {
         <p>
           Hannes Schaletzky
           <br />
-          Fasanenstraße 38
+          c/o Adressgeber #2476
           <br />
-          10719 Berlin
+          An der Alten Ziegelei 38
+          <br />
+          48157 Münster
           <br />
           E-Mail: {mail}
         </p>

@@ -101,14 +101,8 @@ export const businessJsonLd = (lang: Lang) => ({
     logo: `${siteUrl}/icon-512.png`,
     email: mail,
     telephone: phone.number,
-    // the same address as in the imprint
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Fasanenstraße 38",
-      postalCode: "10719",
-      addressLocality: "Berlin",
-      addressCountry: "DE",
-    },
+    // only the country: the imprint has a c/o address, no office to visit
+    address: { "@type": "PostalAddress", addressCountry: "DE" },
     // DACH: remote or on-site in Germany, Austria and Switzerland
     areaServed: ["Germany", "Austria", "Switzerland"].map((name) => ({
       "@type": "Country",
@@ -159,11 +153,7 @@ export const personJsonLd = {
     url: `${siteUrl}/about`,
     image: `${siteUrl}/hannes-portrait.jpg`,
     jobTitle: "Freelance Software Engineer",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Berlin",
-      addressCountry: "DE",
-    },
+    address: { "@type": "PostalAddress", addressCountry: "DE" },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "University of Augsburg",

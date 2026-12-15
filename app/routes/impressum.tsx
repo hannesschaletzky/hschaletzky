@@ -9,14 +9,16 @@ export const meta: MetaFunction = () => [
 
 export default function Impressum() {
   return (
-    <LegalPage title="Impressum" updated="November 2026">
+    <LegalPage title="Impressum" updated="Dezember 2026">
       <LegalSection title="Angaben gemäß § 5 DDG">
         <p>
           Hannes Schaletzky
           <br />
-          Fasanenstraße 38
+          c/o Adressgeber #2476
           <br />
-          10719 Berlin
+          An der Alten Ziegelei 38
+          <br />
+          48157 Münster
         </p>
       </LegalSection>
 
